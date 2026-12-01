@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Club RACO · panel</title>
+<style>
+:root{--paper:#FFFDF8;--ink:#161E14;--gold:#B49356;--gold-text:#8C6A2E;--gold-20:rgba(180,147,86,.3);--ink-70:rgba(22,30,20,.72);--soft:#F6F1E6;--bad:#9B2C2C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);font-family:Helvetica,Arial,sans-serif;color:var(--ink);padding:24px 16px 60px;display:flex;flex-direction:column;align-items:center}
+img.logo{height:54px;margin:8px 0 6px}
+.kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text);margin-bottom:22px}
+main{width:100%;max-width:880px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:26px;text-align:center;margin-bottom:18px}
+h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);margin:28px 0 10px;font-weight:600}
+input[type=password]{width:100%;max-width:320px;display:block;margin:0 auto;font-size:20px;padding:14px;border:1px solid var(--gold-20);letter-spacing:.2em;text-align:center}
+button{padding:12px 18px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:1px solid var(--gold-20)}
+#btnLogin{display:block;margin:14px auto 0;width:100%;max-width:320px}
+.msg{margin-top:12px;font-size:14px;color:var(--bad);text-align:center;min-height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.k{border:1px solid var(--gold-20);background:#fff;padding:14px}
+.k b{display:block;font-family:Georgia,serif;font-size:30px;font-weight:400}
+.k span{font-size:12px;color:var(--ink-70);line-height:1.3;display:block;margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--gold-20);padding-bottom:2px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;font-size:10px;text-align:center;color:var(--ink-70)}
+.bar i{display:block;background:var(--ink)}
+.bar i.s{background:var(--gold)}
+.labels{display:flex;gap:4px;font-size:10px;color:var(--ink-70)}
+.labels div{flex:1;text-align:center}
+.legend{font-size:12px;color:var(--ink-70);margin-top:6px}
+.legend u{display:inline-block;width:10px;height:10px;background:var(--ink);margin:0 4px 0 0;text-decoration:none}
+.legend u.s{background:var(--gold);margin-left:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--gold-20)}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);font-weight:600}
+.wrap{overflow-x:auto}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:20px}
+label.chk{font-size:13px;color:var(--ink-70)}
+.note{font-size:13px;color:var(--ink-70);line-height:1.5;margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<img class="logo" src="/tarjeta-regalo/logo-raco.png" alt="RACO">
+<div class="kicker">Club RACO · panel de datos</div>
+<main>
+  <section id="login">
+    <h1>Entrar</h1>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN del panel">
+    <button id="btnLogin">Entrar</button>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tools">
+      <label class="chk"><input type="checkbox" id="inclTest"> Incluir socios de prueba</label>
+      <span>
+        <button class="ghost" id="btnCsv">Descargar socios (CSV)</button>
+        <button class="ghost" id="btnOut">Salir</button>
+      </span>
+    </div>
+    <h2>Resumen</h2><div class="grid" id="kpis"></div>
+    <h2>Últimos 14 días</h2>
+    <div class="bars" id="bars"></div><div class="labels" id="blabels"></div>
+    <div class="legend"><u></u>Visitas<u class="s"></u>Altas nuevas</div>
+    <div class="two">
+      <div><h2>Cuántas visitas llevan</h2><div class="wrap"><table id="dist"></table></div></div>
+      <div><h2>Premios</h2><div class="wrap"><table id="rew"></table></div></div>
+      <div><h2>Idiomas</h2><div class="wrap"><table id="lang"></table></div></div>
+      <div><h2>Origen del alta</h2><div class="wrap"><table id="src"></table></div></div>
+    </div>
+    <h2>Los más fieles</h2><div class="wrap"><table id="top"></table></div>
+    <h2>Llevan más de 30 días sin venir</h2>
+    <div class="wrap"><table id="lapsed"></table></div>
+    <div class="note">Aquí solo se consulta. Cualquier mensaje a estos clientes solo se envía cuando tú lo apruebas y solo a quien aceptó recibir comunicaciones.</div>
+  </section>
+</main>
+<script>
+const API = "https://torgtlggdnvvdarsogqu.supabase.co/functions/v1/club";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let PIN = "", DATA = null;
+try { PIN = sessionStorage.getItem("raco_panel") || ""; } catch (e) {}
+
+async function call(payload) {
+  const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: PIN, ...payload }) });
+  let data = {}; try { data = await res.json(); } catch (e) {}
+  return { status: res.status, data };
+}
+const tbl = (el, head, rows) => {
+  $(el).innerHTML = (head ? "<tr>" + head.map((h) => "<th>" + h + "</th>").join("") + "</tr>" : "") +
+    (rows.length ? rows.map((r) => "<tr>" + r.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") : "<tr><td>Sin datos todavía</td></tr>");
+};
+const fd = (s) => s ? s.split("-").reverse().join("/") : "";
+const pairs = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
+
+function draw(d) {
+  DATA = d; const t = d.totals;
+  const pct = t.eligible_to_return ? Math.round((t.returned / t.eligible_to_return) * 100) + "%" : "–";
+  $("kpis").innerHTML = [
+    [t.members, "socios en total"], [t.new7, "altas últimos 7 días"], [t.new30, "altas últimos 30 días"],
+    [t.returned, "han vuelto al menos una vez"], [pct, "de los que se apuntaron antes de hoy han vuelto"],
+    [t.return_visits, "visitas de vuelta registradas"], [t.avg_gap_days ?? "–", "días entre visitas (media)"],
+    [t.with_whatsapp, "dejaron WhatsApp"], [t.unsubscribed, "bajas"]
+  ].map(([n, l]) => `<div class="k"><b>${esc(n)}</b><span>${l}</span></div>`).join("");
+  const max = Math.max(1, ...d.per_day.map((p) => p.visits + p.signups));
+  $("bars").innerHTML = d.per_day.map((p) => `<div class="bar" title="${fd(p.day)}: ${p.visits} visitas, ${p.signups} altas"><i style="height:${p.visits / max * 100}%"></i><i class="s" style="height:${p.signups / max * 100}%"></i></div>`).join("");
+  $("blabels").innerHTML = d.per_day.map((p) => `<div>${p.day.slice(8)}</div>`).join("");
+  tbl("dist", ["Visitas", "Socios"], Object.entries(d.distribution));
+  const r = d.rewards;
+  tbl("rew", null, [["Postres de bienvenida entregados", r.dessert_given], ["Postres pendientes (enero)", r.dessert_pending], ["Bebidas ganadas", r.drinks_earned], ["Bebidas entregadas", r.drinks_given]]);
+  tbl("lang", null, pairs(d.languages).map(([k, v]) => [{ es: "Castellano", ca: "Català", en: "English" }[k] || k, v]));
+  tbl("src", null, pairs(d.sources));
+  tbl("top", ["Nombre", "Visitas", "Última"], d.top.map((x) => [x.name, x.visits, fd(x.last)]));
+  tbl("lapsed", ["Nombre", "Email", "WhatsApp", "Visitas", "Última"], d.lapsed.map((x) => [x.name, x.email, x.whatsapp || "", x.visits, fd(x.last)]));
+}
+async function load() {
+  const { status, data } = await call({ action: "panel", include_test: $("inclTest").checked });
+  if (status === 200) { $("login").hidden = true; $("app").hidden = false; draw(data); return true; }
+  return status;
+}
+async function login() {
+  PIN = $("pin").value.trim(); $("loginMsg").textContent = "";
+  if (PIN.length < 4) { $("loginMsg").textContent = "PIN no válido"; return; }
+  $("btnLogin").disabled = true;
+  const r = await load();
+  $("btnLogin").disabled = false;
+  if (r === true) { try { sessionStorage.setItem("raco_panel", PIN); } catch (e) {} }
+  else $("loginMsg").textContent = r === 401 ? "PIN incorrecto" : "No se pudo conectar. Inténtalo de nuevo.";
+}
+const csvCell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+function csv() {
+  if (!DATA) return;
+  const head = ["Nombre", "Email", "WhatsApp", "Idioma", "Origen", "Alta", "Visitas", "Ultima visita", "Baja", "Prueba"];
+  const rows = DATA.members.map((m) => [m.name, m.email, m.whatsapp, m.language, m.source, m.joined, m.visits, m.last, m.unsubscribed ? "si" : "", m.test ? "si" : ""]);
+  const body = [head, ...rows].map((r) => r.map(csvCell).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + body], { type: "text/csv;charset=utf-8" }));
+  a.download = "club-raco-socios.csv"; a.click();
+}
+$("btnLogin").onclick = login;
+$("pin").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
+$("inclTest").onchange = load;
+$("btnCsv").onclick = csv;
+$("btnOut").onclick = () => { try { sessionStorage.removeItem("raco_panel"); } catch (e) {} PIN = ""; location.reload(); };
+if (PIN) load();
+</script>
+</body>
+</html>

@@ -80,6 +80,7 @@ a.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);line-h
 </main>
 
 <script>
+const T0 = Date.now();
 const API = "https://torgtlggdnvvdarsogqu.supabase.co/functions/v1/club";
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -165,7 +166,7 @@ $("f").addEventListener("submit", async (ev) => {
   try {
     const res = await fetch(API, {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "join", name, email, whatsapp: $("w").value.trim(), language: lang, consent: true, source: origin, website: $("web").value })
+      body: JSON.stringify({ action: "join", name, email, whatsapp: $("w").value.trim(), language: lang, consent: true, source: origin, website: $("web").value, ms: Date.now() - T0 })
     });
     const data = await res.json().catch(() => ({}));
     if (res.status === 429) { $("msg").textContent = d.errBusy; $("go").disabled = false; return; }
