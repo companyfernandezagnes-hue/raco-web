@@ -35,6 +35,7 @@ h1{font-weight:300;font-size:30px;line-height:1.12;text-align:center;margin:16px
 .code svg{width:112px;height:112px;flex:none;background:#fff}
 .code .cc{font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;letter-spacing:.18em;margin:2px 0 4px}
 a.btn,button.btn{display:block;width:100%;text-align:center;text-decoration:none;height:50px;line-height:50px;margin-top:14px;background:none;color:var(--ink);border:1px solid var(--line);font-family:'Bebas Neue',Impact,sans-serif;font-size:17px;letter-spacing:.2em;cursor:pointer;border-radius:0}
+a.btn.review{background:linear-gradient(135deg,#C9A760,#B49356 55%,#9C7A3C);color:#161E14;border:0;height:64px;line-height:64px;font-size:20px;box-shadow:0 6px 18px rgba(140,106,46,.35);position:relative;overflow:hidden;animation:revpulse 2.6s ease-in-out infinite}a.btn.review::before{content:'\2605\2605\2605\2605\2605  ';letter-spacing:.08em;font-size:15px}a.btn.review::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:revshine 3.4s ease-in-out infinite}@keyframes revpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}@keyframes revshine{0%,55%{left:-60%}100%{left:130%}}@media (prefers-reduced-motion:reduce){a.btn.review,a.btn.review::after{animation:none}}
 button.btn.dark{background:var(--ink);color:var(--paper);border:0}
 .foot{margin-top:26px;text-align:center;font-size:13px;color:var(--ink-70)}
 .foot a{color:var(--ink-70)}
@@ -134,7 +135,7 @@ function render(c) {
     </section>
     <section class="box">
       <p class="p">${t.revP}</p>
-      <a class="btn" href="${esc(c.review_url)}" target="_blank" rel="noopener">${t.revB}</a>
+      <a class="btn review" href="${esc(c.review_url)}" target="_blank" rel="noopener">${t.revB}</a>
     </section>
     <p class="foot">${c.unsubscribed ? t.unsubNote : `<a href="?t=${encodeURIComponent(token)}&baja=1">${t.unsub}</a>`}</p>`;
   const y = $("unsubYes");
