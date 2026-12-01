@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Club RACO · personal</title>
+<style>
+:root{--paper:#FFFDF8;--ink:#161E14;--gold:#B49356;--gold-text:#8C6A2E;--gold-20:rgba(180,147,86,.3);--ink-70:rgba(22,30,20,.72);--soft:#F6F1E6;--ok:#2F6B3A;--bad:#9B2C2C;--warn:#8A5A12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);font-family:Helvetica,Arial,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 48px}
+img.logo{height:54px;width:auto;margin:8px 0 6px}
+.kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text);margin-bottom:22px}
+main{width:100%;max-width:440px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:26px;text-align:center;margin-bottom:18px}
+label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:20px;padding:14px;border:1px solid var(--gold-20);background:#fff;color:var(--ink);border-radius:0;letter-spacing:.12em}
+input.code{text-transform:uppercase;text-align:center;font-size:26px;letter-spacing:.3em}
+input.name{font-size:16px;letter-spacing:0}
+button{width:100%;margin-top:14px;padding:16px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:14px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+button.gold{background:var(--gold);color:var(--ink)}
+button.ghost{background:none;color:var(--ink);border:1px solid var(--gold-20)}
+button:disabled{opacity:.5}
+.msg{margin-top:12px;font-size:14px;color:var(--bad);text-align:center;min-height:18px}
+.card{margin-top:20px;border:2px solid var(--gold-20);background:#fff;padding:20px;text-align:center}
+.card.ok{border-color:var(--ok)}
+.card.bad{border-color:var(--bad)}
+.card.warn{border-color:var(--warn)}
+.status{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:bold}
+.ok .status{color:var(--ok)}.bad .status{color:var(--bad)}.warn .status{color:var(--warn)}
+.who{font-family:Georgia,serif;font-size:28px;margin:8px 0}
+.row{font-size:14px;color:var(--ink-70);line-height:1.7}
+.stamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}
+.st{aspect-ratio:1;border-radius:50%;border:1px dashed var(--gold)}
+.st.on{background:var(--ink);border:0}
+.st.last.on{background:var(--gold)}
+.testbadge{display:inline-block;background:var(--bad);color:#fff;font-size:11px;letter-spacing:.14em;padding:4px 10px;margin-bottom:8px}
+.hint{font-size:13px;color:var(--ink-70);margin-top:10px;line-height:1.5;text-align:center}
+.top{display:flex;justify-content:flex-end;width:100%;max-width:440px}
+.top a{font-size:12px;color:var(--ink-70);cursor:pointer;text-decoration:underline}
+.sep{margin-top:22px;border-top:1px solid var(--gold-20)}
+video{width:100%;margin-top:12px;background:#000}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<img class="logo" src="/tarjeta-regalo/logo-raco.png" alt="RACO">
+<div class="kicker">Club RACO · solo personal</div>
+
+<main>
+  <section id="login">
+    <h1>Entrar</h1>
+    <label for="pin">PIN del equipo</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+    <button id="btnLogin">Entrar</button>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top"><a id="logout">Salir</a></div>
+    <h1>Registrar visita</h1>
+    <label for="code">Código del cliente (6 letras)</label>
+    <input id="code" class="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="ABC123">
+    <label for="by">Quién registra</label>
+    <input id="by" class="name" type="text" autocomplete="off" maxlength="40" placeholder="Tu nombre">
+    <button id="btnCheck">Comprobar</button>
+    <button id="btnScan" class="ghost" hidden>Escanear QR con la cámara</button>
+    <video id="vid" playsinline muted hidden></video>
+    <div class="msg" id="appMsg"></div>
+    <div id="result"></div>
+  </section>
+</main>
+
+<script>
+const API = "https://torgtlggdnvvdarsogqu.supabase.co/functions/v1/club";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let PIN = "";
+try { PIN = sessionStorage.getItem("raco_pin") || ""; } catch (e) {}
+let CODE = "";
+
+const fdate = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" }) : "";
+
+async function call(payload) {
+  const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: PIN, ...payload }) });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  return { status: res.status, data };
+}
+
+function showApp() {
+  $("login").hidden = true; $("app").hidden = false;
+  try { $("by").value = localStorage.getItem("raco_by") || ""; } catch (e) {}
+  if ("BarcodeDetector" in window) $("btnScan").hidden = false;
+}
+
+async function login() {
+  PIN = $("pin").value.trim();
+  $("loginMsg").textContent = "";
+  if (!/^\d{4,8}$/.test(PIN)) { $("loginMsg").textContent = "PIN no válido"; return; }
+  $("btnLogin").disabled = true;
+  const { status, data } = await call({ action: "auth" });
+  $("btnLogin").disabled = false;
+  if (status === 200 && data.ok) { try { sessionStorage.setItem("raco_pin", PIN); } catch (e) {} showApp(); }
+  else $("loginMsg").textContent = status === 401 ? "PIN incorrecto" : "No se pudo conectar. Inténtalo de nuevo.";
+}
+
+function render(c, note) {
+  const test = c.is_test ? '<div class="testbadge">SOCIO DE PRUEBA</div><br>' : "";
+  let st = "";
+  for (let i = 1; i <= c.goal; i++) {
+    const on = i <= c.stamps && (i < c.goal || c.drink_ready);
+    st += `<div class="st${on ? " on" : ""}${i === c.goal ? " last" : ""}"></div>`;
+  }
+  const last = c.last_visit ? `Última visita: ${fdate(c.last_visit)}` : "";
+  let btns = "";
+  if (c.visited_today) btns += `<div class="hint" style="margin-top:14px"><b>Hoy ya tiene su visita.</b></div>`;
+  else btns += `<button id="bVisit" class="gold">Sumar visita de hoy</button>`;
+  if (c.drink_ready) btns += `<button id="bDrink">Entregar bebida gratis</button><div class="hint">Cócteles y botellas de vino no incluidos.</div>`;
+  const w = c.welcome;
+  if (w.status === "pending" && w.available_now) btns += `<button id="bDessert" class="ghost">Entregar postre de enero</button>`;
+  else if (w.status === "pending") btns += `<div class="hint">Postre de enero: disponible del ${fdate(w.start)} al ${fdate(w.end)}.</div>`;
+  else if (w.status === "used") btns += `<div class="hint">Postre de enero: ya entregado.</div>`;
+  else btns += `<div class="hint">Postre de enero: caducado.</div>`;
+  const noteHtml = note ? `<div class="status" style="margin-bottom:6px">${esc(note)}</div>` : "";
+  $("result").innerHTML = `<div class="card ok">${test}${noteHtml}<div class="status">Socio encontrado</div><div class="who">${esc(c.name)}</div>
+    <div class="stamps">${st}</div><div class="row">${c.stamps} de ${c.goal} visitas · ${c.total} en total</div><div class="row">${last}</div></div>${btns}`;
+  const by = () => $("by").value.trim();
+  const need = () => { if (!by()) { $("appMsg").textContent = "Escribe tu nombre antes de registrar"; $("by").focus(); return false; } try { localStorage.setItem("raco_by", by()); } catch (e) {} return true; };
+  if ($("bVisit")) $("bVisit").onclick = () => { if (need()) act("visit", {}, "Visita sumada"); };
+  if ($("bDrink")) $("bDrink").onclick = () => { if (need() && confirm("¿Entregar la bebida gratis? No se puede deshacer.")) act("redeem", { kind: "free_drink" }, "Bebida gratis entregada"); };
+  if ($("bDessert")) $("bDessert").onclick = () => { if (need() && confirm("¿Entregar el postre de enero? No se puede deshacer.")) act("redeem", { kind: "welcome_dessert" }, "Postre entregado"); };
+}
+
+function fail(state) {
+  const m = {
+    not_found: "Código no encontrado. Revisa que esté bien escrito.",
+    already_today: "Hoy ya tiene su visita registrada.",
+    already_used: "Este regalo ya se entregó.",
+    not_yet: "El postre de enero todavía no está disponible.",
+    expired: "El postre de enero ha caducado.",
+    nothing_to_redeem: "No tiene ninguna bebida gratis pendiente."
+  };
+  return m[state] || "No se pudo completar.";
+}
+
+async function check() {
+  $("appMsg").textContent = ""; $("result").innerHTML = "";
+  CODE = $("code").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (CODE.length !== 6) { $("appMsg").textContent = "El código tiene 6 letras o números"; return; }
+  $("btnCheck").disabled = true;
+  const { status, data } = await call({ action: "lookup", code: CODE });
+  $("btnCheck").disabled = false;
+  if (status === 401) { logout(); return; }
+  if (status !== 200) { $("appMsg").textContent = "Error de conexión. Inténtalo de nuevo."; return; }
+  if (data.state !== "found") { $("result").innerHTML = `<div class="card bad"><div class="status">${esc(fail(data.state))}</div></div>`; return; }
+  render(data.card);
+}
+
+async function act(action, extra, okNote) {
+  $("appMsg").textContent = "";
+  document.querySelectorAll("#result button").forEach((b) => b.disabled = true);
+  const { status, data } = await call({ action, code: CODE, by: $("by").value.trim(), ...extra });
+  if (status === 401) { logout(); return; }
+  if (status !== 200) { $("appMsg").textContent = "No se pudo completar. Comprueba antes de volver a intentarlo."; check(); return; }
+  if (data.card && (data.state === "visit_added" || data.state === "redeemed")) { render(data.card, okNote); return; }
+  if (data.card) { render(data.card, fail(data.state)); return; }
+  $("appMsg").textContent = fail(data.state);
+}
+
+let stream = null, scanning = false;
+async function scan() {
+  if (scanning) { stopScan(); return; }
+  try {
+    const det = new BarcodeDetector({ formats: ["qr_code"] });
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    $("vid").srcObject = stream; $("vid").hidden = false; await $("vid").play();
+    scanning = true; $("btnScan").textContent = "Cerrar cámara";
+    const tick = async () => {
+      if (!scanning) return;
+      try {
+        const r = await det.detect($("vid"));
+        const v = r && r[0] && String(r[0].rawValue || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (v && v.length === 6) { $("code").value = v; stopScan(); check(); return; }
+      } catch (e) {}
+      setTimeout(tick, 350);
+    };
+    tick();
+  } catch (e) { $("appMsg").textContent = "No se pudo abrir la cámara. Escribe el código."; stopScan(); }
+}
+function stopScan() {
+  scanning = false; $("btnScan").textContent = "Escanear QR con la cámara";
+  if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+  $("vid").hidden = true;
+}
+
+function logout() {
+  stopScan();
+  PIN = ""; try { sessionStorage.removeItem("raco_pin"); } catch (e) {}
+  $("app").hidden = true; $("login").hidden = false; $("pin").value = ""; $("result").innerHTML = ""; $("code").value = "";
+}
+
+$("btnLogin").onclick = login;
+$("pin").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
+$("btnCheck").onclick = check;
+$("btnScan").onclick = scan;
+$("code").addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
+$("logout").onclick = logout;
+if (PIN) { call({ action: "auth" }).then(({ status, data }) => { if (status === 200 && data.ok) showApp(); else logout(); }); }
+</script>
+</body>
+</html>

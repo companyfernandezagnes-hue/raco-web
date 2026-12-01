@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu tarjeta · Club RACO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFDF8;--ink:#161E14;--gold:#B49356;--gold-text:#8C6A2E;--line:rgba(180,147,86,.6);--ink-70:rgba(22,30,20,.78);--soft:#F6F1E6;--bad:#9B2C2C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Outfit',Helvetica,Arial,sans-serif;font-weight:300;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px 20px 48px}
+img.logo{height:54px;width:auto;margin:4px 0 6px}
+.kicker{font-family:'Bebas Neue',Impact,sans-serif;font-size:15px;letter-spacing:.3em;color:var(--gold-text);margin-bottom:6px}
+main{width:100%;max-width:420px}
+h1{font-weight:300;font-size:30px;line-height:1.12;text-align:center;margin:16px 0 16px}
+.box{border:1px solid var(--line);background:#fff;padding:20px;margin-top:14px}
+.box.soft{background:var(--soft)}
+.l{font-family:'Bebas Neue',Impact,sans-serif;font-size:14px;letter-spacing:.16em;color:var(--gold-text)}
+.count{display:flex;justify-content:space-between;align-items:baseline}
+.count .big{font-weight:200;font-size:46px;line-height:1}
+.count .big small{font-size:20px;color:var(--ink-70)}
+.stamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0}
+.st{aspect-ratio:1;border-radius:50%;border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center}
+.st.on{background:var(--ink);border:0}
+.st.on svg{width:46%;height:46%}
+.st.last{border:1px solid var(--gold);background:var(--soft);font-family:'Bebas Neue',Impact,sans-serif;font-size:12px;letter-spacing:.06em;color:var(--gold-text)}
+.st.last.on{background:var(--gold);color:var(--ink)}
+.p{font-size:16px;line-height:1.45}
+.s{font-size:13.5px;line-height:1.45;color:var(--ink-70);margin-top:4px}
+.gift .t{font-size:22px;line-height:1.25;margin:4px 0}
+.code{display:flex;gap:16px;align-items:center}
+.code svg{width:112px;height:112px;flex:none;background:#fff}
+.code .cc{font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;letter-spacing:.18em;margin:2px 0 4px}
+a.btn,button.btn{display:block;width:100%;text-align:center;text-decoration:none;height:50px;line-height:50px;margin-top:14px;background:none;color:var(--ink);border:1px solid var(--line);font-family:'Bebas Neue',Impact,sans-serif;font-size:17px;letter-spacing:.2em;cursor:pointer;border-radius:0}
+button.btn.dark{background:var(--ink);color:var(--paper);border:0}
+.foot{margin-top:26px;text-align:center;font-size:13px;color:var(--ink-70)}
+.foot a{color:var(--ink-70)}
+.msg{text-align:center;font-size:16px;line-height:1.5;margin-top:30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<img class="logo" src="/tarjeta-regalo/logo-raco.png" alt="RACO">
+<div class="kicker">CLUB RACO</div>
+<main id="root"><p class="msg" id="loading">…</p></main>
+
+<script>
+const API = "https://torgtlggdnvvdarsogqu.supabase.co/functions/v1/club";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const Q = new URLSearchParams(location.search);
+const token = (Q.get("t") || "").trim();
+
+const I18N = {
+  es: {
+    hi: (n) => `Hola, ${n}.`, visits: "TUS VISITAS", of: "de 6",
+    left1: "Te falta 1 visita para tu bebida gratis.", leftN: (n) => `Te faltan ${n} visitas para tu bebida gratis.`,
+    ready: "Tienes una bebida gratis esperándote. Díselo al camarero.", noInc: "Cócteles y botellas de vino no incluidos.", free: "GRATIS",
+    giftL: "TU REGALO DE ENERO", giftT: "Un postre después de la cena.",
+    giftNow: "Disponible ahora. Díselo al camarero.", giftWhen: (a, b) => `Un solo uso. Disponible del ${a} al ${b}.`,
+    giftUsed: "Ya lo has disfrutado. ¡Gracias!", giftExp: "Este regalo ha caducado.",
+    codeL: "TU CÓDIGO", codeT: "Enséñaselo al camarero en cada visita.",
+    revP: "Si lo has pasado bien, nos ayudas mucho con una reseña en Google.", revB: "Dejar una reseña",
+    unsub: "No quiero recibir más mensajes", unsubQ: "¿Quieres dejar de recibir mensajes del Club?", unsubYes: "Sí, darme de baja", unsubDone: "Listo. No te escribiremos más. Tu tarjeta sigue funcionando.", unsubNote: "Te has dado de baja de los mensajes.",
+    bad: "No encontramos esta tarjeta. Revisa el enlace del email.", err: "No hemos podido cargar tu tarjeta. Inténtalo de nuevo."
+  },
+  ca: {
+    hi: (n) => `Hola, ${n}.`, visits: "LES TEVES VISITES", of: "de 6",
+    left1: "Et falta 1 visita per a la teva beguda gratis.", leftN: (n) => `Et falten ${n} visites per a la teva beguda gratis.`,
+    ready: "Tens una beguda gratis esperant-te. Digues-ho al cambrer.", noInc: "Còctels i ampolles de vi no inclosos.", free: "GRATIS",
+    giftL: "EL TEU REGAL DE GENER", giftT: "Un postre després del sopar.",
+    giftNow: "Disponible ara. Digues-ho al cambrer.", giftWhen: (a, b) => `Un sol ús. Disponible del ${a} al ${b}.`,
+    giftUsed: "Ja l'has gaudit. Gràcies!", giftExp: "Aquest regal ha caducat.",
+    codeL: "EL TEU CODI", codeT: "Ensenya'l al cambrer a cada visita.",
+    revP: "Si ho has passat bé, ens ajudes molt amb una ressenya a Google.", revB: "Deixar una ressenya",
+    unsub: "No vull rebre més missatges", unsubQ: "Vols deixar de rebre missatges del Club?", unsubYes: "Sí, em dono de baixa", unsubDone: "Fet. No t'escriurem més. La teva targeta segueix funcionant.", unsubNote: "T'has donat de baixa dels missatges.",
+    bad: "No trobem aquesta targeta. Revisa l'enllaç de l'email.", err: "No hem pogut carregar la teva targeta. Torna-ho a provar."
+  },
+  en: {
+    hi: (n) => `Hello, ${n}.`, visits: "YOUR VISITS", of: "of 6",
+    left1: "1 more visit for your free drink.", leftN: (n) => `${n} more visits for your free drink.`,
+    ready: "You have a free drink waiting. Tell your server.", noInc: "Cocktails and bottles of wine not included.", free: "FREE",
+    giftL: "YOUR JANUARY GIFT", giftT: "A dessert after dinner.",
+    giftNow: "Available now. Tell your server.", giftWhen: (a, b) => `Single use. Available from ${a} to ${b}.`,
+    giftUsed: "You have already enjoyed it. Thank you!", giftExp: "This gift has expired.",
+    codeL: "YOUR CODE", codeT: "Show it to your server at every visit.",
+    revP: "If you enjoyed your visit, a Google review helps us a lot.", revB: "Leave a review",
+    unsub: "I do not want to receive more messages", unsubQ: "Do you want to stop receiving Club messages?", unsubYes: "Yes, unsubscribe me", unsubDone: "Done. We will not write to you again. Your card still works.", unsubNote: "You have unsubscribed from messages.",
+    bad: "We could not find this card. Please check the link in your email.", err: "We could not load your card. Please try again."
+  }
+};
+
+const fdate = (iso, lang) => new Date(iso + "T12:00:00").toLocaleDateString(lang === "ca" ? "ca-ES" : lang === "en" ? "en-GB" : "es-ES", { day: "numeric", month: "long" });
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function render(c) {
+  const t = I18N[c.language] || I18N.es;
+  document.documentElement.lang = c.language;
+  let stamps = "";
+  for (let i = 1; i <= c.goal; i++) {
+    const on = i <= c.stamps;
+    if (i === c.goal) stamps += `<div class="st last${c.drink_ready ? " on" : ""}">${t.free}</div>`;
+    else stamps += `<div class="st${on ? " on" : ""}">${on ? CHECK : ""}</div>`;
+  }
+  const left = c.drink_ready ? t.ready : (c.remaining === 1 ? t.left1 : t.leftN(c.remaining));
+  const w = c.welcome;
+  let gift;
+  if (w.status === "used") gift = t.giftUsed;
+  else if (w.status === "expired") gift = t.giftExp;
+  else if (w.available_now) gift = t.giftNow;
+  else gift = t.giftWhen(fdate(w.start, c.language), fdate(w.end, c.language));
+  const unsubBlock = Q.get("baja") === "1" && !c.unsubscribed
+    ? `<div class="box soft" id="unsubBox"><p class="p">${t.unsubQ}</p><button class="btn dark" id="unsubYes" type="button">${t.unsubYes}</button></div>` : "";
+  $("root").innerHTML = `
+    <h1>${esc(t.hi(c.name))}</h1>
+    ${unsubBlock}
+    <section class="box">
+      <div class="count"><span class="l">${t.visits}</span><span class="big">${c.stamps} <small>${t.of}</small></span></div>
+      <div class="stamps">${stamps}</div>
+      <p class="p">${esc(left)}</p>
+      <p class="s">${t.noInc}</p>
+    </section>
+    <section class="box soft gift">
+      <span class="l">${t.giftL}</span>
+      <div class="t">${t.giftT}</div>
+      <p class="s">${esc(gift)}</p>
+    </section>
+    <section class="box code">
+      ${c.qr_svg || ""}
+      <div><span class="l">${t.codeL}</span><div class="cc">${esc(c.short_code)}</div><p class="s">${t.codeT}</p></div>
+    </section>
+    <section class="box">
+      <p class="p">${t.revP}</p>
+      <a class="btn" href="${esc(c.review_url)}" target="_blank" rel="noopener">${t.revB}</a>
+    </section>
+    <p class="foot">${c.unsubscribed ? t.unsubNote : `<a href="?t=${encodeURIComponent(token)}&baja=1">${t.unsub}</a>`}</p>`;
+  const y = $("unsubYes");
+  if (y) y.onclick = async () => {
+    y.disabled = true;
+    try {
+      const r = await post({ action: "unsubscribe", token });
+      if (r.state === "unsubscribed") { $("unsubBox").innerHTML = `<p class="p">${t.unsubDone}</p>`; return; }
+    } catch (e) {}
+    y.disabled = false;
+  };
+}
+
+async function post(payload) {
+  const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+  return await res.json();
+}
+
+(async function () {
+  if (!/^[a-f0-9]{48}$/.test(token)) { $("root").innerHTML = `<p class="msg">${I18N.es.bad}</p>`; return; }
+  try {
+    const r = await post({ action: "card", token });
+    if (r.state === "ok") render(r.card);
+    else $("root").innerHTML = `<p class="msg">${I18N.es.bad}</p>`;
+  } catch (e) { $("root").innerHTML = `<p class="msg">${I18N.es.err}</p>`; }
+})();
+</script>
+</body>
+</html>

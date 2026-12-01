@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Club RACO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFDF8;--ink:#161E14;--gold:#B49356;--gold-text:#8C6A2E;--line:rgba(180,147,86,.6);--ink-70:rgba(22,30,20,.78);--soft:#F6F1E6;--bad:#9B2C2C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Outfit',Helvetica,Arial,sans-serif;font-weight:300;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px 20px 48px}
+img.logo{height:54px;width:auto;margin:4px 0 6px}
+.kicker{font-family:'Bebas Neue',Impact,sans-serif;font-size:15px;letter-spacing:.3em;color:var(--gold-text);margin-bottom:6px}
+main{width:100%;max-width:420px}
+h1{font-weight:300;font-size:30px;line-height:1.12;text-align:center;margin:16px 0 8px}
+.sub{font-size:16px;line-height:1.45;text-align:center;color:var(--ink-70);margin-bottom:22px}
+label.l,.l{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:14px;letter-spacing:.16em;color:var(--gold-text);margin:14px 0 5px}
+input[type=text],input[type=email],input[type=tel]{width:100%;height:48px;border:1px solid var(--line);background:#fff;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);border-radius:0}
+input::placeholder{color:rgba(22,30,20,.6)}
+.langs{display:flex;gap:8px}
+.langs button{flex:1;height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:'Bebas Neue',Impact,sans-serif;font-size:16px;letter-spacing:.16em;border-radius:0;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:18px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--ink)}
+.consent label{font-size:14px;line-height:1.45;color:var(--ink-70)}
+button.main{width:100%;height:54px;margin-top:18px;border:0;background:var(--ink);color:var(--paper);font-family:'Bebas Neue',Impact,sans-serif;font-size:18px;letter-spacing:.2em;border-radius:0;cursor:pointer}
+button.main:disabled{opacity:.55}
+a.btn{display:block;text-align:center;text-decoration:none;height:54px;line-height:54px;margin-top:14px;background:var(--ink);color:var(--paper);font-family:'Bebas Neue',Impact,sans-serif;font-size:18px;letter-spacing:.2em}
+a.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);line-height:52px}
+.msg{margin-top:12px;font-size:15px;color:var(--bad);text-align:center;min-height:20px}
+.legal{margin-top:16px;font-size:12.5px;line-height:1.5;color:var(--ink-70)}
+.gift{margin-top:18px;border:1px solid var(--line);background:var(--soft);padding:18px 20px;text-align:center}
+.gift .t{font-size:22px;line-height:1.25;margin-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<img class="logo" src="/tarjeta-regalo/logo-raco.png" alt="RACO">
+<div class="kicker">CLUB RACO</div>
+<main>
+  <section id="formSec">
+    <h1 data-i="h1"></h1>
+    <p class="sub" data-i="sub"></p>
+    <form id="f" novalidate autocomplete="on">
+      <label class="l" for="n" data-i="nameL"></label>
+      <input id="n" name="name" type="text" maxlength="60" autocomplete="given-name" data-ip="namePh">
+      <label class="l" for="e" data-i="emailL"></label>
+      <input id="e" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" data-ip="emailPh">
+      <label class="l" for="w" data-i="waL"></label>
+      <input id="w" name="whatsapp" type="tel" maxlength="20" autocomplete="tel" data-ip="waPh">
+      <span class="l" data-i="langL"></span>
+      <div class="langs" role="group">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="ca" aria-pressed="false">CA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Web <input id="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="consent">
+        <input id="c" type="checkbox">
+        <label for="c" data-i="consent"></label>
+      </div>
+      <button class="main" id="go" type="submit" data-i="submit"></button>
+      <div class="msg" id="msg" role="alert"></div>
+      <p class="legal" data-i="legal"></p>
+    </form>
+  </section>
+
+  <section id="doneSec" hidden>
+    <h1 data-i="doneH"></h1>
+    <p class="sub" id="doneP"></p>
+    <div class="gift"><span class="l" style="margin:0" data-i="giftL"></span><div class="t" data-i="giftT"></div></div>
+    <a class="btn" id="cardBtn" href="#" data-i="cardBtn"></a>
+    <p class="sub" style="margin-top:22px;margin-bottom:0" data-i="reviewP"></p>
+    <a class="btn ghost" id="revBtn" href="https://g.page/r/CRlOwkmqOimzEAE/review" target="_blank" rel="noopener" data-i="reviewBtn"></a>
+  </section>
+</main>
+
+<script>
+const API = "https://torgtlggdnvvdarsogqu.supabase.co/functions/v1/club";
+const $ = (id) => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+const isTest = Q.get("test") === "1";
+const origin = isTest ? "test" : (Q.get("o") || "").replace(/[^a-z0-9]/gi, "").slice(0, 20) || null;
+
+const I18N = {
+  es: {
+    h1: "Vuelve a RACO con premio.",
+    sub: "Apúntate al Club y llévate un postre después de la cena en enero.",
+    nameL: "Nombre", namePh: "Tu nombre", emailL: "Email", emailPh: "tu@correo.com",
+    waL: "WhatsApp (opcional)", waPh: "+34 600 000 000", langL: "Idioma de los mensajes",
+    consent: "Quiero recibir mensajes de RACO con mi tarjeta, premios y novedades. Puedo darme de baja cuando quiera.",
+    submit: "Quiero mi tarjeta",
+    legal: "Responsable: Racoblanquerna SL. Usamos tus datos solo para gestionar el Club y escribirte si lo has aceptado. Puedes pedirnos que los borremos en hola@racorestaurant.com.",
+    errName: "Escribe tu nombre.", errEmail: "Revisa el email.", errConsent: "Marca la casilla para apuntarte.",
+    errGeneric: "No hemos podido apuntarte. Inténtalo de nuevo.", errBusy: "Hay mucha gente apuntándose. Prueba en un minuto.",
+    doneH: "Ya estás dentro.", doneP: "Hoy cuenta como tu primera visita. Te hemos enviado tu tarjeta por email.",
+    existsP: "Ya estabas apuntado. Te hemos reenviado tu tarjeta por email.",
+    giftL: "Tu regalo de enero", giftT: "Un postre después de la cena.",
+    cardBtn: "Ver mi tarjeta", reviewP: "Si hoy lo has pasado bien, nos ayudas mucho con una reseña en Google.", reviewBtn: "Dejar una reseña"
+  },
+  ca: {
+    h1: "Torna a RACO amb premi.",
+    sub: "Apunta't al Club i emporta't un postre després del sopar al gener.",
+    nameL: "Nom", namePh: "El teu nom", emailL: "Email", emailPh: "tu@correu.com",
+    waL: "WhatsApp (opcional)", waPh: "+34 600 000 000", langL: "Idioma dels missatges",
+    consent: "Vull rebre missatges de RACO amb la meva targeta, premis i novetats. Puc donar-me de baixa quan vulgui.",
+    submit: "Vull la meva targeta",
+    legal: "Responsable: Racoblanquerna SL. Fem servir les teves dades només per gestionar el Club i escriure't si ho has acceptat. Pots demanar-nos que les esborrem a hola@racorestaurant.com.",
+    errName: "Escriu el teu nom.", errEmail: "Revisa l'email.", errConsent: "Marca la casella per apuntar-te.",
+    errGeneric: "No t'hem pogut apuntar. Torna-ho a provar.", errBusy: "Hi ha molta gent apuntant-se. Prova-ho d'aquí un minut.",
+    doneH: "Ja ets dins.", doneP: "Avui compta com la teva primera visita. T'hem enviat la targeta per email.",
+    existsP: "Ja estaves apuntat. T'hem reenviat la targeta per email.",
+    giftL: "El teu regal de gener", giftT: "Un postre després del sopar.",
+    cardBtn: "Veure la meva targeta", reviewP: "Si avui t'ho has passat bé, ens ajudes molt amb una ressenya a Google.", reviewBtn: "Deixar una ressenya"
+  },
+  en: {
+    h1: "Come back to RACO, with a reward.",
+    sub: "Join the Club and enjoy a dessert after dinner in January.",
+    nameL: "Name", namePh: "Your name", emailL: "Email", emailPh: "you@email.com",
+    waL: "WhatsApp (optional)", waPh: "+34 600 000 000", langL: "Language of our messages",
+    consent: "I want to receive messages from RACO with my card, rewards and news. I can unsubscribe at any time.",
+    submit: "Get my card",
+    legal: "Controller: Racoblanquerna SL. We use your data only to run the Club and to write to you if you agreed. You can ask us to delete it at hola@racorestaurant.com.",
+    errName: "Please enter your name.", errEmail: "Please check your email.", errConsent: "Tick the box to join.",
+    errGeneric: "We could not sign you up. Please try again.", errBusy: "Many people are joining right now. Try again in a minute.",
+    doneH: "You are in.", doneP: "Today counts as your first visit. We have emailed you your card.",
+    existsP: "You were already a member. We have emailed your card again.",
+    giftL: "Your January gift", giftT: "A dessert after dinner.",
+    cardBtn: "View my card", reviewP: "If you enjoyed today, a Google review helps us a lot.", reviewBtn: "Leave a review"
+  }
+};
+
+let lang = (() => {
+  try { const s = localStorage.getItem("raco_club_lang"); if (I18N[s]) return s; } catch (e) {}
+  const n = (navigator.language || "es").slice(0, 2).toLowerCase();
+  return I18N[n] ? n : "es";
+})();
+let doneKey = "doneP";
+
+function applyLang() {
+  const d = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach((el) => { el.textContent = d[el.dataset.i]; });
+  document.querySelectorAll("[data-ip]").forEach((el) => { el.placeholder = d[el.dataset.ip]; });
+  $("doneP").textContent = d[doneKey];
+  document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("raco_club_lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; applyLang(); }));
+applyLang();
+
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const d = I18N[lang];
+  const name = $("n").value.trim(), email = $("e").value.trim();
+  $("msg").textContent = "";
+  if (name.length < 2) { $("msg").textContent = d.errName; $("n").focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("msg").textContent = d.errEmail; $("e").focus(); return; }
+  if (!$("c").checked) { $("msg").textContent = d.errConsent; return; }
+  $("go").disabled = true;
+  try {
+    const res = await fetch(API, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "join", name, email, whatsapp: $("w").value.trim(), language: lang, consent: true, source: origin, website: $("web").value })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 429) { $("msg").textContent = d.errBusy; $("go").disabled = false; return; }
+    if (!res.ok || !(data.state === "created" || data.state === "exists")) { $("msg").textContent = d.errGeneric; $("go").disabled = false; return; }
+    doneKey = data.state === "exists" ? "existsP" : "doneP";
+    if (data.token) {
+      $("cardBtn").href = "/club/tarjeta/?t=" + encodeURIComponent(data.token);
+      try { localStorage.setItem("raco_club_t", data.token); } catch (e) {}
+    } else { $("cardBtn").hidden = true; }
+    $("formSec").hidden = true; $("doneSec").hidden = false;
+    applyLang();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    $("msg").textContent = d.errGeneric; $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
