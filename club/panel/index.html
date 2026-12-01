@@ -129,7 +129,7 @@ async function login() {
   const r = await load();
   $("btnLogin").disabled = false;
   if (r === true) { try { sessionStorage.setItem("raco_panel", PIN); } catch (e) {} }
-  else $("loginMsg").textContent = r === 401 ? "PIN incorrecto" : "No se pudo conectar. Inténtalo de nuevo.";
+  else $("loginMsg").textContent = r === 401 ? "PIN incorrecto" : r === 429 ? "Demasiados intentos. Espera una hora." : "No se pudo conectar. Inténtalo de nuevo.";
 }
 const csvCell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
 function csv() {
