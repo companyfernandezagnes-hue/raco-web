@@ -32,6 +32,7 @@ a.btn{display:block;text-align:center;text-decoration:none;height:54px;line-heig
 a.btn.review{background:linear-gradient(135deg,#C9A760,#B49356 55%,#9C7A3C);color:#161E14;border:0;height:64px;line-height:64px;font-size:20px;box-shadow:0 6px 18px rgba(140,106,46,.35);position:relative;overflow:hidden;animation:revpulse 2.6s ease-in-out infinite}a.btn.review::before{content:'\2605\2605\2605\2605\2605  ';letter-spacing:.08em;font-size:15px}a.btn.review::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:revshine 3.4s ease-in-out infinite}@keyframes revpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}@keyframes revshine{0%,55%{left:-60%}100%{left:130%}}@media (prefers-reduced-motion:reduce){a.btn.review,a.btn.review::after{animation:none}}
 a.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);line-height:52px}
 .msg{margin-top:12px;font-size:15px;color:var(--bad);text-align:center;min-height:20px}
+.legal a{color:inherit;text-decoration:underline}
 .legal{margin-top:16px;font-size:12.5px;line-height:1.5;color:var(--ink-70)}
 .gift{margin-top:18px;border:1px solid var(--line);background:var(--soft);padding:18px 20px;text-align:center}
 .gift .t{font-size:22px;line-height:1.25;margin-top:6px}
@@ -99,7 +100,7 @@ const I18N = {
     waL: "WhatsApp (opcional)", waPh: "+34 600 000 000", langL: "Idioma de los mensajes",
     consent: "Quiero recibir mensajes de RACO con mi tarjeta, premios y novedades. Puedo darme de baja cuando quiera.",
     submit: "Quiero mi tarjeta",
-    legal: "Responsable: Racoblanquerna SL. Usamos tus datos solo para gestionar el Club y escribirte si lo has aceptado. Puedes pedirnos que los borremos en hola@racorestaurant.com.",
+    legal: "Responsable: Racoblanquerna SL. Usamos tus datos solo para gestionar el Club y escribirte si lo has aceptado. Puedes pedirnos que los borremos en hola@racorestaurant.com. <a href=\"/privacidad.html\">Política de privacidad</a>.",
     bmL: "Mes de tu cumpleaños (opcional)", bmPh: "Elige el mes", months: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
     errName: "Escribe tu nombre.", errEmail: "Revisa el email.", errConsent: "Marca la casilla para apuntarte.",
     errGeneric: "No hemos podido apuntarte. Inténtalo de nuevo.", errBusy: "Hay mucha gente apuntándose. Prueba en un minuto.",
@@ -115,7 +116,7 @@ const I18N = {
     waL: "WhatsApp (opcional)", waPh: "+34 600 000 000", langL: "Idioma dels missatges",
     consent: "Vull rebre missatges de RACO amb la meva targeta, premis i novetats. Puc donar-me de baixa quan vulgui.",
     submit: "Vull la meva targeta",
-    legal: "Responsable: Racoblanquerna SL. Fem servir les teves dades només per gestionar el Club i escriure't si ho has acceptat. Pots demanar-nos que les esborrem a hola@racorestaurant.com.",
+    legal: "Responsable: Racoblanquerna SL. Fem servir les teves dades només per gestionar el Club i escriure't si ho has acceptat. Pots demanar-nos que les esborrem a hola@racorestaurant.com. <a href=\"/privacidad.html\">Política de privacitat</a>.",
     bmL: "Mes del teu aniversari (opcional)", bmPh: "Tria el mes", months: ["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"],
     errName: "Escriu el teu nom.", errEmail: "Revisa l'email.", errConsent: "Marca la casella per apuntar-te.",
     errGeneric: "No t'hem pogut apuntar. Torna-ho a provar.", errBusy: "Hi ha molta gent apuntant-se. Prova-ho d'aquí un minut.",
@@ -131,7 +132,7 @@ const I18N = {
     waL: "WhatsApp (optional)", waPh: "+34 600 000 000", langL: "Language of our messages",
     consent: "I want to receive messages from RACO with my card, rewards and news. I can unsubscribe at any time.",
     submit: "Get my card",
-    legal: "Controller: Racoblanquerna SL. We use your data only to run the Club and to write to you if you agreed. You can ask us to delete it at hola@racorestaurant.com.",
+    legal: "Controller: Racoblanquerna SL. We use your data only to run the Club and to write to you if you agreed. You can ask us to delete it at hola@racorestaurant.com. <a href=\"/privacidad.html\">Privacy policy</a>.",
     bmL: "Birthday month (optional)", bmPh: "Choose the month", months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
     errName: "Please enter your name.", errEmail: "Please check your email.", errConsent: "Tick the box to join.",
     errGeneric: "We could not sign you up. Please try again.", errBusy: "Many people are joining right now. Try again in a minute.",
@@ -157,7 +158,7 @@ function fillMonths() {
 function applyLang() {
   const d = I18N[lang];
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i]").forEach((el) => { el.textContent = d[el.dataset.i]; });
+  document.querySelectorAll("[data-i]").forEach((el) => { if (el.dataset.i === "legal") el.innerHTML = d.legal; else el.textContent = d[el.dataset.i]; });
   fillMonths();
   document.querySelectorAll("[data-ip]").forEach((el) => { el.placeholder = d[el.dataset.ip]; });
   $("doneP").textContent = d[doneKey];
