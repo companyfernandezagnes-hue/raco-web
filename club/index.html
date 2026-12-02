@@ -37,6 +37,7 @@ a.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);line-h
 .gift .t{font-size:22px;line-height:1.25;margin-top:6px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
+select{width:100%;height:50px;font:inherit;font-size:16px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;border-radius:0}
 </style>
 </head>
 <body>
@@ -53,6 +54,8 @@ a.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);line-h
       <input id="e" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" data-ip="emailPh">
       <label class="l" for="w" data-i="waL"></label>
       <input id="w" name="whatsapp" type="tel" maxlength="20" autocomplete="tel" data-ip="waPh">
+      <label class="l" for="bm" data-i="bmL"></label>
+      <select id="bm" name="birth_month"></select>
       <span class="l" data-i="langL"></span>
       <div class="langs" role="group">
         <button type="button" data-lang="es" aria-pressed="true">ES</button>
@@ -97,6 +100,7 @@ const I18N = {
     consent: "Quiero recibir mensajes de RACO con mi tarjeta, premios y novedades. Puedo darme de baja cuando quiera.",
     submit: "Quiero mi tarjeta",
     legal: "Responsable: Racoblanquerna SL. Usamos tus datos solo para gestionar el Club y escribirte si lo has aceptado. Puedes pedirnos que los borremos en hola@racorestaurant.com.",
+    bmL: "Mes de tu cumpleaños (opcional)", bmPh: "Elige el mes", months: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
     errName: "Escribe tu nombre.", errEmail: "Revisa el email.", errConsent: "Marca la casilla para apuntarte.",
     errGeneric: "No hemos podido apuntarte. Inténtalo de nuevo.", errBusy: "Hay mucha gente apuntándose. Prueba en un minuto.",
     doneH: "Ya estás dentro.", doneP: "Hoy cuenta como tu primera visita. Te hemos enviado tu tarjeta por email.",
@@ -112,6 +116,7 @@ const I18N = {
     consent: "Vull rebre missatges de RACO amb la meva targeta, premis i novetats. Puc donar-me de baixa quan vulgui.",
     submit: "Vull la meva targeta",
     legal: "Responsable: Racoblanquerna SL. Fem servir les teves dades només per gestionar el Club i escriure't si ho has acceptat. Pots demanar-nos que les esborrem a hola@racorestaurant.com.",
+    bmL: "Mes del teu aniversari (opcional)", bmPh: "Tria el mes", months: ["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"],
     errName: "Escriu el teu nom.", errEmail: "Revisa l'email.", errConsent: "Marca la casella per apuntar-te.",
     errGeneric: "No t'hem pogut apuntar. Torna-ho a provar.", errBusy: "Hi ha molta gent apuntant-se. Prova-ho d'aquí un minut.",
     doneH: "Ja ets dins.", doneP: "Avui compta com la teva primera visita. T'hem enviat la targeta per email.",
@@ -127,6 +132,7 @@ const I18N = {
     consent: "I want to receive messages from RACO with my card, rewards and news. I can unsubscribe at any time.",
     submit: "Get my card",
     legal: "Controller: Racoblanquerna SL. We use your data only to run the Club and to write to you if you agreed. You can ask us to delete it at hola@racorestaurant.com.",
+    bmL: "Birthday month (optional)", bmPh: "Choose the month", months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
     errName: "Please enter your name.", errEmail: "Please check your email.", errConsent: "Tick the box to join.",
     errGeneric: "We could not sign you up. Please try again.", errBusy: "Many people are joining right now. Try again in a minute.",
     doneH: "You are in.", doneP: "Today counts as your first visit. We have emailed you your card.",
@@ -143,10 +149,16 @@ let lang = (() => {
 })();
 let doneKey = "doneP";
 
+function fillMonths() {
+  const sel = $("bm"), cur = sel.value, d = I18N[lang];
+  sel.innerHTML = `<option value="">${d.bmPh}</option>` + d.months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
+  sel.value = cur;
+}
 function applyLang() {
   const d = I18N[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach((el) => { el.textContent = d[el.dataset.i]; });
+  fillMonths();
   document.querySelectorAll("[data-ip]").forEach((el) => { el.placeholder = d[el.dataset.ip]; });
   $("doneP").textContent = d[doneKey];
   document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
@@ -167,7 +179,7 @@ $("f").addEventListener("submit", async (ev) => {
   try {
     const res = await fetch(API, {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "join", name, email, whatsapp: $("w").value.trim(), language: lang, consent: true, source: origin, website: $("web").value, ms: Date.now() - T0 })
+      body: JSON.stringify({ action: "join", name, email, whatsapp: $("w").value.trim(), language: lang, consent: true, source: origin, website: $("web").value, ms: Date.now() - T0, birth_month: $("bm").value || null, ref: (Q.get("r") || "").slice(0, 6) })
     });
     const data = await res.json().catch(() => ({}));
     if (res.status === 429) { $("msg").textContent = d.errBusy; $("go").disabled = false; return; }

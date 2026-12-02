@@ -39,6 +39,15 @@ th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:20px}
 label.chk{font-size:13px;color:var(--ink-70)}
 .note{font-size:13px;color:var(--ink-70);line-height:1.5;margin-top:8px}
+.evform{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.evform input{font:inherit;font-size:15px;padding:10px;border:1px solid var(--gold-20);background:#fff;flex:1;min-width:160px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.nc{border:1px solid var(--gold-20);background:#fff;padding:14px}
+.nc b{display:block;font-family:Georgia,serif;font-size:17px;font-weight:400;margin-bottom:4px}
+.nc p{font-size:13px;color:var(--ink-70);line-height:1.45;min-height:36px}
+.nc .who{font-size:12px;margin-top:6px;color:var(--gold-text);min-height:16px}
+.nc button{margin-top:10px;width:100%}
+.nc select{width:100%;font:inherit;padding:8px;margin-top:8px;border:1px solid var(--gold-20)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 [hidden]{display:none!important}
 </style>
@@ -62,6 +71,15 @@ label.chk{font-size:13px;color:var(--ink-70)}
         <button class="ghost" id="btnOut">Salir</button>
       </span>
     </div>
+    <h2>Días de sello doble (eventos)</h2>
+    <div class="wrap"><table id="events"></table></div>
+    <div class="evform">
+      <input type="date" id="evDay"><input type="text" id="evName" maxlength="60" placeholder="Nombre del evento">
+      <button id="evAdd">Añadir día de sello doble</button>
+    </div>
+    <h2>Avisos a socios (se envían solo cuando tú pulsas)</h2>
+    <div class="notes" id="notices"></div>
+    <div class="note">Máximo un aviso cada 14 días por persona. Solo llegan a quien aceptó recibir mensajes y no se dio de baja. Cada correo lleva su enlace de baja.</div>
     <h2>Resumen</h2><div class="grid" id="kpis"></div>
     <h2>Últimos 14 días</h2>
     <div class="bars" id="bars"></div><div class="labels" id="blabels"></div>
@@ -111,15 +129,55 @@ function draw(d) {
   $("blabels").innerHTML = d.per_day.map((p) => `<div>${p.day.slice(8)}</div>`).join("");
   tbl("dist", ["Visitas", "Socios"], Object.entries(d.distribution));
   const r = d.rewards;
-  tbl("rew", null, [["Postres de bienvenida entregados", r.dessert_given], ["Postres pendientes (enero)", r.dessert_pending], ["Bebidas ganadas", r.drinks_earned], ["Bebidas entregadas", r.drinks_given]]);
+  tbl("rew", null, [["Postres de bienvenida entregados", r.dessert_given], ["Postres pendientes (enero)", r.dessert_pending], ["Bebidas ganadas", r.drinks_earned], ["Bebidas entregadas", r.drinks_given], ["Regalos sorpresa ganados", r.surprise_earned], ["Regalos sorpresa entregados", r.surprise_given], ["Postres de cumpleaños entregados", r.birthday_given]]);
   tbl("lang", null, pairs(d.languages).map(([k, v]) => [{ es: "Castellano", ca: "Català", en: "English" }[k] || k, v]));
   tbl("src", null, pairs(d.sources));
   tbl("top", ["Nombre", "Visitas", "Última"], d.top.map((x) => [x.name, x.visits, fd(x.last)]));
   tbl("lapsed", ["Nombre", "Email", "WhatsApp", "Visitas", "Última"], d.lapsed.map((x) => [x.name, x.email, x.whatsapp || "", x.visits, fd(x.last)]));
 }
+
+const NOTES = [
+  ["near", "Te falta un sello", "A quien está a un sello de su próxima bebida."],
+  ["lapsed", "Te echamos de menos", "A quien lleva más de 30 días sin venir."],
+  ["birthday", "Mes de cumpleaños", "A quien cumple años este mes, con su postre de regalo."],
+  ["event", "Sello doble", "Anuncia un día de sello doble a todos los socios. Elige el evento."]
+];
+function drawNotices() {
+  $("notices").innerHTML = NOTES.map(([k, t, d]) => `<div class="nc" data-k="${k}"><b>${t}</b><p>${d}</p>${k === "event" ? '<select class="evsel"></select>' : ""}<div class="who" id="w_${k}">Pulsa para ver a cuántos llegaría.</div><button class="ghost" data-act="prev">Ver destinatarios</button><button data-act="send" hidden>Enviar ahora</button></div>`).join("");
+  document.querySelectorAll(".nc").forEach((el) => {
+    const k = el.dataset.k, sel = el.querySelector(".evsel");
+    if (sel) sel.innerHTML = (DATA.events || []).filter((e) => e.day >= DATA.today).map((e) => `<option value="${e.day}">${fd(e.day)} · ${esc(e.name)}</option>`).join("") || '<option value="">Primero añade un evento</option>';
+    const body = (send) => ({ action: "panel_notice", kind: k, send, include_test: $("inclTest").checked, event_day: sel ? sel.value : "" });
+    el.querySelector('[data-act="prev"]').onclick = async () => {
+      const { status, data } = await call(body(false));
+      const w = $("w_" + k);
+      if (status !== 200 || data.error) { w.textContent = "No se pudo comprobar."; return; }
+      w.textContent = data.count ? `Llegaría a ${data.count} personas: ${data.preview.map((p) => p.name).join(", ")}${data.count > data.preview.length ? "…" : ""}` : "Ahora mismo no hay nadie a quien avisar.";
+      el.querySelector('[data-act="send"]').hidden = !data.count;
+    };
+    el.querySelector('[data-act="send"]').onclick = async (e) => {
+      if (!confirm("¿Enviar este aviso ahora? Los correos no se pueden retirar.")) return;
+      e.target.disabled = true;
+      const { status, data } = await call(body(true));
+      e.target.disabled = false; e.target.hidden = true;
+      $("w_" + k).textContent = status === 200 && !data.error ? `Enviados: ${data.sent}${data.failed ? " · fallidos: " + data.failed : ""}${data.remaining ? " · quedan " + data.remaining + " (pulsa Ver destinatarios y envía otra vez)" : ""}` : "No se pudo enviar.";
+    };
+  });
+}
+function drawEvents() {
+  const ev = DATA.events || [];
+  $("events").innerHTML = "<tr><th>Fecha</th><th>Evento</th><th></th></tr>" + (ev.length ? ev.map((e) => `<tr><td>${fd(e.day)}</td><td>${esc(e.name)}</td><td><button class="ghost" data-del="${esc(e.id)}">Quitar</button></td></tr>`).join("") : "<tr><td colspan=3>Todavía no hay ningún día de sello doble.</td></tr>");
+  document.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => { await call({ action: "panel_event", op: "del", id: b.dataset.del }); load(); });
+}
+$("evAdd").onclick = async () => {
+  const day = $("evDay").value, name = $("evName").value.trim();
+  if (!day || name.length < 2) { alert("Elige la fecha y escribe el nombre del evento."); return; }
+  const { status } = await call({ action: "panel_event", op: "add", day, name });
+  if (status === 200) { $("evName").value = ""; load(); } else alert("No se pudo guardar.");
+};
 async function load() {
   const { status, data } = await call({ action: "panel", include_test: $("inclTest").checked });
-  if (status === 200) { $("login").hidden = true; $("app").hidden = false; draw(data); return true; }
+  if (status === 200) { $("login").hidden = true; $("app").hidden = false; draw(data); drawEvents(); drawNotices(); return true; }
   return status;
 }
 async function login() {

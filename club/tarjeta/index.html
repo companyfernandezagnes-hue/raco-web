@@ -36,6 +36,14 @@ h1{font-weight:300;font-size:30px;line-height:1.12;text-align:center;margin:16px
 .code .cc{font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;letter-spacing:.18em;margin:2px 0 4px}
 a.btn,button.btn{display:block;width:100%;text-align:center;text-decoration:none;height:50px;line-height:50px;margin-top:14px;background:none;color:var(--ink);border:1px solid var(--line);font-family:'Bebas Neue',Impact,sans-serif;font-size:17px;letter-spacing:.2em;cursor:pointer;border-radius:0}
 a.btn.review{background:linear-gradient(135deg,#C9A760,#B49356 55%,#9C7A3C);color:#161E14;border:0;height:64px;line-height:64px;font-size:20px;box-shadow:0 6px 18px rgba(140,106,46,.35);position:relative;overflow:hidden;animation:revpulse 2.6s ease-in-out infinite}a.btn.review::before{content:'\2605\2605\2605\2605\2605  ';letter-spacing:.08em;font-size:15px}a.btn.review::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:revshine 3.4s ease-in-out infinite}@keyframes revpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}@keyframes revshine{0%,55%{left:-60%}100%{left:130%}}@media (prefers-reduced-motion:reduce){a.btn.review,a.btn.review::after{animation:none}}
+.lvl{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lvl .n{font-family:'Bebas Neue',Impact,sans-serif;font-size:26px;letter-spacing:.12em}
+.bar{height:6px;background:var(--soft);margin:10px 0 6px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--gold)}
+.perks{margin-top:10px;font-size:13.5px;line-height:1.55;color:var(--ink-70)}
+.perks b{color:var(--ink);font-weight:400}
+.hot{border-color:var(--gold);background:linear-gradient(135deg,#FBF3E0,#F6EACB)}
+button.share{display:block;width:100%;margin-top:12px;height:46px;border:1px solid var(--gold);background:none;color:var(--ink);font-family:'Bebas Neue',Impact,sans-serif;font-size:16px;letter-spacing:.2em;cursor:pointer;border-radius:0}
 button.btn.dark{background:var(--ink);color:var(--paper);border:0}
 .foot{margin-top:26px;text-align:center;font-size:13px;color:var(--ink-70)}
 .foot a{color:var(--ink-70)}
@@ -97,6 +105,55 @@ const I18N = {
 const fdate = (iso, lang) => new Date(iso + "T12:00:00").toLocaleDateString(lang === "ca" ? "ca-ES" : lang === "en" ? "en-GB" : "es-ES", { day: "numeric", month: "long" });
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+
+const X = {
+  es: { lv: { guest: "Invitado", socio: "Socio", plata: "Socio Plata", oro: "Socio Oro" },
+    levelL: "TU NIVEL", toNext: (n, nm) => `Te ${n === 1 ? "falta 1 sello" : "faltan " + n + " sellos"} para ser ${nm}.`, top: "Has llegado al nivel más alto.",
+    pSocio: "Una bebida gratis cada 6 sellos (cócteles y botellas de vino no incluidos).", pPlata: "Un regalo sorpresa cada 12 sellos.", pOro: "10% en cualquier comida (menú de mediodía no incluido).",
+    dbl: (e) => `Hoy es día de sello doble: ${e}.`, nextDbl: (d, e) => `Próximo sello doble: ${d} · ${e}.`, dblL: "SELLO DOBLE",
+    surprise: "Tienes un regalo sorpresa esperándote. Pídelo en tu próxima visita.", bday: "Este mes es tu cumpleaños: tienes un postre de regalo. Enséñanos tu tarjeta.", bdayL: "TU CUMPLEAÑOS",
+    friendsL: "TRAE A UN AMIGO", friendsT: "Cuando se apunte y venga a RACO, los dos ganáis un sello extra.", share: "COMPARTIR MI ENLACE", copied: "Enlace copiado", shareMsg: "Únete al Club RACO",
+    homeL: "GUÁRDALA EN TU MÓVIL", homeT: "Abre esta página en el navegador y elige Añadir a pantalla de inicio. Así la tienes siempre a mano." },
+  ca: { lv: { guest: "Convidat", socio: "Soci", plata: "Soci Plata", oro: "Soci Or" },
+    levelL: "EL TEU NIVELL", toNext: (n, nm) => `Et ${n === 1 ? "falta 1 segell" : "falten " + n + " segells"} per ser ${nm}.`, top: "Has arribat al nivell més alt.",
+    pSocio: "Una beguda gratis cada 6 segells (còctels i ampolles de vi no inclosos).", pPlata: "Un regal sorpresa cada 12 segells.", pOro: "10% en qualsevol menjar (menú de migdia no inclòs).",
+    dbl: (e) => `Avui és dia de segell doble: ${e}.`, nextDbl: (d, e) => `Proper segell doble: ${d} · ${e}.`, dblL: "SEGELL DOBLE",
+    surprise: "Tens un regal sorpresa esperant-te. Demana'l a la propera visita.", bday: "Aquest mes és el teu aniversari: tens un postre de regal. Ensenya'ns la teva targeta.", bdayL: "EL TEU ANIVERSARI",
+    friendsL: "PORTA UN AMIC", friendsT: "Quan s'apunti i vingui a RACO, tots dos guanyeu un segell extra.", share: "COMPARTIR EL MEU ENLLAÇ", copied: "Enllaç copiat", shareMsg: "Uneix-te al Club RACO",
+    homeL: "DESA-LA AL MÒBIL", homeT: "Obre aquesta pàgina al navegador i tria Afegeix a la pantalla d'inici. Així la tens sempre a mà." },
+  en: { lv: { guest: "Guest", socio: "Member", plata: "Silver Member", oro: "Gold Member" },
+    levelL: "YOUR LEVEL", toNext: (n, nm) => `${n} more stamp${n === 1 ? "" : "s"} to become ${nm}.`, top: "You have reached the top level.",
+    pSocio: "A free drink every 6 stamps (cocktails and bottles of wine not included).", pPlata: "A surprise gift every 12 stamps.", pOro: "10% off any meal (lunch menu not included).",
+    dbl: (e) => `Today is a double stamp day: ${e}.`, nextDbl: (d, e) => `Next double stamp day: ${d} · ${e}.`, dblL: "DOUBLE STAMPS",
+    surprise: "A surprise gift is waiting for you. Ask for it on your next visit.", bday: "It is your birthday month: a dessert is on us. Just show us your card.", bdayL: "YOUR BIRTHDAY",
+    friendsL: "BRING A FRIEND", friendsT: "When they join and visit RACO, you both earn an extra stamp.", share: "SHARE MY LINK", copied: "Link copied", shareMsg: "Join the RACO Club",
+    homeL: "KEEP IT ON YOUR PHONE", homeT: "Open this page in your browser and choose Add to Home Screen. It will always be one tap away." },
+};
+function extras(c) {
+  const x = X[c.language] || X.es, lv = c.level, name = (k) => x.lv[k];
+  const prev = { guest: 0, socio: 6, plata: 12, oro: 24 }[lv.key];
+  let line = x.top, pct = 100;
+  if (lv.next_at) { pct = Math.max(4, Math.round(((c.total - prev) / (lv.next_at - prev)) * 100)); line = x.toNext(lv.next_at - c.total, name(lv.next_key)); }
+  const perks = [x.pSocio, x.pPlata, x.pOro].map((p, i) => `<div>${["socio", "plata", "oro"].indexOf(lv.key) >= i ? "<b>✓ " + esc(p) + "</b>" : esc(p)}</div>`).join("");
+  let out = "";
+  if (c.double_today) out += `<section class="box hot"><span class="l">${x.dblL}</span><p class="p">${esc(x.dbl((c.events[0] || {}).name || ""))}</p></section>`;
+  else if (c.events.length) out += `<section class="box soft"><span class="l">${x.dblL}</span><p class="p">${esc(x.nextDbl(fdate(c.events[0].day, c.language), c.events[0].name))}</p></section>`;
+  if (c.surprise_ready) out += `<section class="box hot"><p class="p">🎁 ${esc(x.surprise)}</p></section>`;
+  if (c.birthday.available_now) out += `<section class="box hot"><span class="l">${x.bdayL}</span><p class="p">${esc(x.bday)}</p></section>`;
+  out += `<section class="box"><div class="lvl"><span class="l">${x.levelL}</span><span class="n">${esc(name(lv.key))}</span></div><div class="bar"><i style="width:${pct}%"></i></div><p class="s">${esc(line)}</p><div class="perks">${perks}</div></section>`;
+  out += `<section class="box"><span class="l">${x.friendsL}</span><p class="s" style="margin-top:6px">${esc(x.friendsT)}</p><button class="share" type="button" id="shareBtn">${x.share}</button></section>`;
+  out += `<section class="box soft"><span class="l">${x.homeL}</span><p class="s" style="margin-top:6px">${esc(x.homeT)}</p></section>`;
+  return out;
+}
+function wireShare(c) {
+  const b = $("shareBtn"); if (!b) return;
+  const x = X[c.language] || X.es, url = `${location.origin}/club/?r=${encodeURIComponent(c.short_code)}`;
+  b.onclick = async () => {
+    try { if (navigator.share) { await navigator.share({ title: "Club RACO", text: x.shareMsg, url }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(url); b.textContent = x.copied; } catch (e) { prompt("", url); }
+  };
+}
+
 function render(c) {
   const t = I18N[c.language] || I18N.es;
   document.documentElement.lang = c.language;
@@ -124,6 +181,7 @@ function render(c) {
       <p class="p">${esc(left)}</p>
       <p class="s">${t.noInc}</p>
     </section>
+    ${extras(c)}
     <section class="box soft gift">
       <span class="l">${t.giftL}</span>
       <div class="t">${t.giftT}</div>
@@ -138,6 +196,7 @@ function render(c) {
       <a class="btn review" href="${esc(c.review_url)}" target="_blank" rel="noopener">${t.revB}</a>
     </section>
     <p class="foot">${c.unsubscribed ? t.unsubNote : `<a href="?t=${encodeURIComponent(token)}&baja=1">${t.unsub}</a>`}</p>`;
+  wireShare(c);
   const y = $("unsubYes");
   if (y) y.onclick = async () => {
     y.disabled = true;

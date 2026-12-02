@@ -114,21 +114,27 @@ function render(c, note) {
   }
   const last = c.last_visit ? `Última visita: ${fdate(c.last_visit)}` : "";
   let btns = "";
+  const LV = { guest: "Invitado", socio: "Socio", plata: "Socio Plata", oro: "Socio Oro" };
+  if (c.double_today) btns += `<div class="hint" style="margin-top:14px;color:var(--gold-text)"><b>Hoy es día de SELLO DOBLE: esta visita cuenta por dos.</b></div>`;
   if (c.visited_today) btns += `<div class="hint" style="margin-top:14px"><b>Hoy ya tiene su visita.</b></div>`;
-  else btns += `<button id="bVisit" class="gold">Sumar visita de hoy</button>`;
-  if (c.drink_ready) btns += `<button id="bDrink">Entregar bebida gratis</button><div class="hint">Cócteles y botellas de vino no incluidos.</div>`;
+  else btns += `<button id="bVisit" class="gold">Sumar visita de hoy${c.double_today ? " (x2)" : ""}</button>`;
+  if (c.drink_ready) btns += `<button id="bDrink">Entregar bebida gratis${c.drinks_ready > 1 ? " (" + c.drinks_ready + " pendientes)" : ""}</button><div class="hint">Cócteles y botellas de vino no incluidos.</div>`;
+  if (c.surprise_ready) btns += `<button id="bSurprise">Entregar regalo sorpresa</button><div class="hint">Elige un detalle de la casa (copa, postre, aperitivo).</div>`;
+  if (c.birthday.available_now) btns += `<button id="bBday" class="gold">Entregar postre de cumpleaños</button>`;
   const w = c.welcome;
   if (w.status === "pending" && w.available_now) btns += `<button id="bDessert" class="ghost">Entregar postre de enero</button>`;
   else if (w.status === "pending") btns += `<div class="hint">Postre de enero: disponible del ${fdate(w.start)} al ${fdate(w.end)}.</div>`;
   else if (w.status === "used") btns += `<div class="hint">Postre de enero: ya entregado.</div>`;
   else btns += `<div class="hint">Postre de enero: caducado.</div>`;
   const noteHtml = note ? `<div class="status" style="margin-bottom:6px">${esc(note)}</div>` : "";
-  $("result").innerHTML = `<div class="card ok">${test}${noteHtml}<div class="status">Socio encontrado</div><div class="who">${esc(c.name)}</div>
-    <div class="stamps">${st}</div><div class="row">${c.stamps} de ${c.goal} visitas · ${c.total} en total</div><div class="row">${last}</div></div>${btns}`;
+  $("result").innerHTML = `<div class="card ok">${test}${noteHtml}<div class="status">Socio encontrado</div><div class="who">${esc(c.name)}</div><div class="row"><b>${LV[c.level.key]}</b>${c.level.key === "oro" ? ' · <b style="color:var(--ok)">10% en comida (menú de mediodía no incluido)</b>' : ""}</div>
+    <div class="stamps">${st}</div><div class="row">${c.stamps} de ${c.goal} sellos · ${c.total} sellos en total · ${c.visits} visitas</div><div class="row">${last}</div></div>${btns}`;
   const by = () => $("by").value.trim();
   const need = () => { if (!by()) { $("appMsg").textContent = "Escribe tu nombre antes de registrar"; $("by").focus(); return false; } try { localStorage.setItem("raco_by", by()); } catch (e) {} return true; };
   if ($("bVisit")) $("bVisit").onclick = () => { if (need()) act("visit", {}, "Visita sumada"); };
   if ($("bDrink")) $("bDrink").onclick = () => { if (need() && confirm("¿Entregar la bebida gratis? No se puede deshacer.")) act("redeem", { kind: "free_drink" }, "Bebida gratis entregada"); };
+  if ($("bSurprise")) $("bSurprise").onclick = () => { if (need() && confirm("¿Entregar el regalo sorpresa? No se puede deshacer.")) act("redeem", { kind: "surprise" }, "Regalo sorpresa entregado"); };
+  if ($("bBday")) $("bBday").onclick = () => { if (need() && confirm("¿Entregar el postre de cumpleaños? No se puede deshacer.")) act("redeem", { kind: "birthday" }, "Postre de cumpleaños entregado"); };
   if ($("bDessert")) $("bDessert").onclick = () => { if (need() && confirm("¿Entregar el postre de enero? No se puede deshacer.")) act("redeem", { kind: "welcome_dessert" }, "Postre entregado"); };
 }
 
@@ -139,7 +145,7 @@ function fail(state) {
     already_used: "Este regalo ya se entregó.",
     not_yet: "El postre de enero todavía no está disponible.",
     expired: "El postre de enero ha caducado.",
-    nothing_to_redeem: "No tiene ninguna bebida gratis pendiente."
+    nothing_to_redeem: "No tiene ningún premio pendiente de ese tipo."
   };
   return m[state] || "No se pudo completar.";
 }
@@ -163,7 +169,7 @@ async function act(action, extra, okNote) {
   const { status, data } = await call({ action, code: CODE, by: $("by").value.trim(), ...extra });
   if (status === 401) { logout(); return; }
   if (status !== 200) { $("appMsg").textContent = "No se pudo completar. Comprueba antes de volver a intentarlo."; check(); return; }
-  if (data.card && (data.state === "visit_added" || data.state === "redeemed")) { render(data.card, okNote); return; }
+  if (data.card && (data.state === "visit_added" || data.state === "redeemed")) { render(data.card, data.doubled ? okNote + " (sello doble)" : okNote); return; }
   if (data.card) { render(data.card, fail(data.state)); return; }
   $("appMsg").textContent = fail(data.state);
 }
