@@ -140,7 +140,6 @@ function extras(c) {
   else if (c.events.length) out += `<section class="box soft"><span class="l">${x.dblL}</span><p class="p">${esc(x.nextDbl(fdate(c.events[0].day, c.language), c.events[0].name))}</p></section>`;
   if (c.surprise_ready) out += `<section class="box hot"><p class="p">🎁 ${esc(x.surprise)}</p></section>`;
   if (c.birthday.available_now) out += `<section class="box hot"><span class="l">${x.bdayL}</span><p class="p">${esc(x.bday)}</p></section>`;
-  out += `<section class="box"><div class="lvl"><span class="l">${x.levelL}</span><span class="n">${esc(name(lv.key))}</span></div><div class="bar"><i style="width:${pct}%"></i></div><p class="s">${esc(line)}</p><div class="perks">${perks}</div></section>`;
   out += `<section class="box"><span class="l">${x.friendsL}</span><p class="s" style="margin-top:6px">${esc(x.friendsT)}</p><button class="share" type="button" id="shareBtn">${x.share}</button></section>`;
   out += `<section class="box soft"><span class="l">${x.homeL}</span><p class="s" style="margin-top:6px">${esc(x.homeT)}</p></section>`;
   return out;
