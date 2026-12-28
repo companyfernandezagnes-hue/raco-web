@@ -17,12 +17,8 @@
   "navidad": {
     "mostrar_desde": "2026-10-01",
     "mostrar_hasta": "2026-12-31",
-    "aviso_hasta": "2026-12-20",
-    "precios": [
-      45,
-      55,
-      70
-    ]
+    "aviso_hasta": "2026-12-31",
+    "precios": [190]
   },
   "jueves_bodega": {
     "fechas": [

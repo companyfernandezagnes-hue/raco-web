@@ -8,24 +8,25 @@
   var TEL = '+34660388061';
   var TEL_TXT = '660 388 061';
   var MENUS_URL = '/grupos/';
+  var NY_URL = 'https://widget.thefork.com/38bb6301-fcef-4f3e-940a-534e3a823f20';
   var BOOK_URL = 'https://entradium.com/events/jueves-de-bodegas';
 
   var T = {
     es: {
       nav: 'Agenda', label: 'Agenda',
       title: 'Lo que viene en Raco',
-      xLabel: 'Navidad 2026', xTitle: 'Celebra las fiestas en Raco',
-      xText: 'Comidas y cenas de empresa, familia o amigos. Tres menús cerrados para grupos de mínimo 15 personas, con nuestra cocina de producto y nuestros vinos.',
-      pp: 'por persona', xSee: 'Ver los menús', xAsk: 'Pedir presupuesto',
+      xLabel: "31 de diciembre · 20:30", xTitle: "Nochevieja en Raco",
+      xText: "Cena de fin de año con menú cerrado, cotillón, cava y uvas. Después, barra libre para seguir celebrando.",
+      pp: 'por persona', xSee: "Ver el menú", xAsk: "Reservar mesa",
       xNote: 'Las mejores fechas de diciembre vuelan: reserva con tiempo.',
-      xDay: 'Menús del 25 y del 31 de diciembre',
+      xDay: "Cena de Nochevieja",
       fDate: 'Fecha', fPax: 'Personas', fMenu: 'Menú', fAny: 'Aún no lo sé',
       xMailSubj: 'Navidad en Raco · grupo', xMailBody: 'Hola, queremos pedir presupuesto para un grupo en Navidad.',
       jLabel: 'Jueves de Bodega', jTitle: 'El bodeguero, en la mesa',
       jText: 'Los jueves de bodega, quien hace el vino viene a Raco y lo explica copa a copa. Plazas limitadas.',
       jWith: 'con', jBook: 'Reservar plaza', jCal: 'Añadir al calendario', jFull: 'Completo',
       jEmpty: 'Estamos cerrando las próximas bodegas.',
-      gLabel: 'Tarjeta regalo', gTitle: 'Regala una mesa en Raco', gText: 'Una experiencia en la mesa para quien tú quieras. Ideal para Navidad y para cualquier día del año.', gBtn: 'Ver tarjetas regalo', cSub: 'Descubre lo que vamos a cocinar para ti.', cBtn: 'Descubrir los menús', minG: 'Mínimo 15 personas', jNotify: 'Avísame por email',
+      gLabel: 'Tarjeta regalo', gTitle: 'Regala una mesa en Raco', gText: 'Una experiencia en la mesa para quien tú quieras. Ideal para estas fiestas y para cualquier día del año.', gBtn: 'Ver tarjetas regalo', cSub: "Despide el año en la mesa.", cBtn: "Ver el menú", minG: 'Mínimo 15 personas', jNotify: 'Avísame por email',
       jMailSubj: 'Jueves de Bodega', jMailBody: 'Hola, quiero reservar plaza para el Jueves de Bodega',
       jPeople: 'Somos ___ personas. Nombre y teléfono: ', contact: 'Nombre y teléfono: ',
       call: 'o llámanos al', close: 'Cerrar', more: 'Ver más'
@@ -33,18 +34,18 @@
     ca: {
       nav: 'Agenda', label: 'Agenda',
       title: 'El que ve a Raco',
-      xLabel: 'Nadal 2026', xTitle: 'Celebra les festes a Raco',
-      xText: "Dinars i sopars d'empresa, família o amics. Tres menús tancats per a grups de mínim 15 persones, amb la nostra cuina de producte i els nostres vins.",
-      pp: 'per persona', xSee: 'Veure els menús', xAsk: 'Demanar pressupost',
+      xLabel: "31 de desembre · 20:30", xTitle: "Cap d’Any a Raco",
+      xText: "Sopar de cap d’any amb menú tancat, cotilló, cava i raïm. Després, barra lliure per seguir celebrant.",
+      pp: 'per persona', xSee: "Veure el menú", xAsk: "Reservar taula",
       xNote: 'Les millors dates de desembre volen: reserva amb temps.',
-      xDay: 'Menús del 25 i del 31 de desembre',
+      xDay: "Sopar de Cap d’Any",
       fDate: 'Data', fPax: 'Persones', fMenu: 'Menú', fAny: 'Encara no ho sé',
       xMailSubj: 'Nadal a Raco · grup', xMailBody: 'Hola, volem demanar pressupost per a un grup per Nadal.',
       jLabel: 'Dijous de Celler', jTitle: 'El seller, a taula',
       jText: "Els dijous de celler, qui fa el vi ve a Raco i l'explica copa a copa. Places limitades.",
       jWith: 'amb', jBook: 'Reservar plaça', jCal: 'Afegir al calendari', jFull: 'Complet',
       jEmpty: 'Estam tancant els propers cellers.',
-      gLabel: 'Targeta regal', gTitle: 'Regala una taula a Raco', gText: 'Una experiència a taula per a qui tu vulguis. Ideal per a Nadal i per a qualsevol dia de l’any.', gBtn: 'Veure targetes regal', cSub: 'Descobreix què cuinarem per a tu.', cBtn: 'Descobrir els menús', minG: 'Mínim 15 persones', jNotify: "Avisa'm per email",
+      gLabel: 'Targeta regal', gTitle: 'Regala una taula a Raco', gText: 'Una experiència a taula per a qui tu vulguis. Ideal per a aquestes festes i per a qualsevol dia de l’any.', gBtn: 'Veure targetes regal', cSub: "Acomiada l’any a taula.", cBtn: "Veure el menú", minG: 'Mínim 15 persones', jNotify: "Avisa'm per email",
       jMailSubj: 'Dijous de Celler', jMailBody: 'Hola, vull reservar plaça per al Dijous de Celler',
       jPeople: 'Som ___ persones. Nom i telèfon: ', contact: 'Nom i telèfon: ',
       call: 'o truca’ns al', close: 'Tancar', more: 'Veure més'
@@ -52,18 +53,18 @@
     en: {
       nav: 'Events', label: 'Events',
       title: 'Coming up at Raco',
-      xLabel: 'Christmas 2026', xTitle: 'Celebrate the season at Raco',
-      xText: 'Company, family or friends’ lunches and dinners. Three set menus for groups of 15 or more, with our product-led cooking and our wines.',
-      pp: 'per person', xSee: 'See the menus', xAsk: 'Request a quote',
+      xLabel: "31 December · 8.30 pm", xTitle: "New Year’s Eve at Raco",
+      xText: "New Year’s Eve set menu with party favours, cava and grapes. Then an open bar to keep celebrating.",
+      pp: 'per person', xSee: "See the menu", xAsk: "Book a table",
       xNote: 'December’s best dates go fast, so book early.',
-      xDay: 'Menus for 25 and 31 December',
+      xDay: "New Year’s Eve dinner",
       fDate: 'Date', fPax: 'Guests', fMenu: 'Menu', fAny: 'Not sure yet',
       xMailSubj: 'Christmas at Raco · group', xMailBody: 'Hello, we would like a quote for a Christmas group booking.',
       jLabel: 'Winery Thursdays', jTitle: 'Meet the winemaker',
       jText: 'On Winery Thursdays, the people who make the wine come to Raco and talk you through it glass by glass. Limited seats.',
       jWith: 'with', jBook: 'Book a seat', jCal: 'Add to calendar', jFull: 'Sold out',
       jEmpty: 'We are lining up the next wineries.',
-      gLabel: 'Gift card', gTitle: 'Give a table at Raco', gText: 'A meal at the table for someone you love. Perfect for Christmas, or any day of the year.', gBtn: 'See gift cards', cSub: 'Discover what we will be cooking for you.', cBtn: 'Discover the menus', minG: 'Minimum 15 guests', jNotify: 'Let me know by email',
+      gLabel: 'Gift card', gTitle: 'Give a table at Raco', gText: 'A meal at the table for someone you love. Perfect for the holidays, or any day of the year.', gBtn: 'See gift cards', cSub: "See the year out at the table.", cBtn: "See the menu", minG: 'Minimum 15 guests', jNotify: 'Let me know by email',
       jMailSubj: 'Winery Thursday', jMailBody: 'Hello, I would like to book a seat for the Winery Thursday',
       jPeople: 'We are ___ people. Name and phone: ', contact: 'Name and phone: ',
       call: 'or call us on', close: 'Close', more: 'See more'
@@ -98,8 +99,8 @@
     '#agenda h2.ag-t{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(34px,5vw,54px);letter-spacing:.04em;margin:.4rem 0 0;line-height:1}' +
     '#agenda .ag-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;align-items:stretch}' +
     '@media (max-width:860px){#agenda .ag-grid{grid-template-columns:1fr}#agenda{padding:4rem 1rem}}' +
-    /* Navidad: panel oscuro */
-    '#agenda .ag-x{background:var(--ink,#161E14);color:var(--paper,#FFFDF8);padding:2.4rem 2.2rem;position:relative;border:1px solid var(--gold-40,rgba(180,147,86,.4))}' +
+    /* Nochevieja: panel noche */
+    '#agenda .ag-x{background:radial-gradient(ellipse at 50% 35%,#26352a 0%,#0F140F 75%);color:var(--paper,#FFFDF8);padding:2.4rem 2.2rem;position:relative;border:1px solid var(--gold-40,rgba(180,147,86,.4))}' +
     '#agenda .ag-xd{display:inline-block;margin:0 0 1.1rem;font-family:"Bebas Neue",sans-serif;letter-spacing:.2em;font-size:13px;color:var(--gold,#B49356);text-decoration:none;border-bottom:1px solid var(--gold-40,rgba(180,147,86,.4));padding-bottom:3px}' +
     '#agenda .ag-xd:hover{border-bottom-color:var(--gold,#B49356)}' +
     '#agenda .ag-x:before{content:"";position:absolute;inset:8px;border:1px solid var(--gold-20,rgba(180,147,86,.3));pointer-events:none}' +
@@ -152,7 +153,7 @@
     '#ag-modal h2{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(30px,4.6vw,44px);letter-spacing:.04em;margin:.3rem 0 0;line-height:1}' +
     '#ag-modal .gr{display:grid;grid-template-columns:1fr 1fr}' +
     '@media (max-width:720px){#ag-modal .gr{grid-template-columns:1fr}#ag-modal{align-items:flex-end;padding:0}#ag-modal .card{max-height:80vh;max-height:80dvh;border-left:0;border-right:0;border-bottom:0}#ag-modal .x{position:fixed;top:calc(10vh - 8px);top:calc(10dvh - 8px);right:12px;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ink,#161E14);color:var(--paper,#FFFDF8);border:1px solid var(--gold,#B49356);opacity:1;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:3}}' +
-    '#ag-modal .px{background:var(--ink,#161E14);color:var(--paper,#FFFDF8);padding:1.8rem 1.8rem 2rem;position:relative}' +
+    '#ag-modal .px{background:radial-gradient(ellipse at 50% 35%,#26352a 0%,#0F140F 75%);color:var(--paper,#FFFDF8);padding:1.8rem 1.8rem 2rem;position:relative}' +
     '#ag-modal .px:before{content:"";position:absolute;inset:8px;border:1px solid var(--gold-20,rgba(180,147,86,.3));pointer-events:none}' +
     '#ag-modal .px .k{color:var(--gold,#B49356)}' +
     '#ag-modal .pj{padding:1.8rem 1.8rem 2rem;border-top:1px solid var(--gold-40,rgba(180,147,86,.4))}' +
@@ -223,31 +224,16 @@
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
   }
 
+  function nyBody(t, cls) {
+    return '<p>' + t.xText + '</p>' +
+      '<div style="text-align:center;margin:1.2rem 0;font-family:\'Bebas Neue\',sans-serif;font-size:64px;line-height:1;color:#E6CF9A">190 €<small style="display:block;font:300 12px Outfit,sans-serif;letter-spacing:.08em;margin-top:4px">' + t.pp + '</small></div>' +
+      '<div class="' + cls + '" style="justify-content:center"><a class="' + (cls === 'bt' ? 'b' : 'ag-b') + '" href="/navidad/" data-ag="xsee">' + t.xSee + '</a>' +
+      '<a class="' + (cls === 'bt' ? 'b o' : 'ag-b o') + '" href="' + NY_URL + '" target="_blank" rel="noopener">' + t.xAsk + '</a></div>';
+  }
+
   function xmasHTML(t) {
-    var x = data.navidad;
-    var prices = (x.precios || []).map(function (p) {
-      return '<div><b>' + esc(p) + '€</b><small>' + t.pp + '</small></div>';
-    }).join('');
-    var opts = '<option value="">' + t.fAny + '</option>' + (x.precios || []).map(function (p) {
-      return '<option value="' + esc(p) + '">' + esc(p) + ' €</option>';
-    }).join('');
-    return '<div class="ag-x">' +
-      '<span class="ag-k">' + t.xLabel + '</span>' +
-      '<h3>' + t.xTitle + '</h3>' +
-      '<p>' + t.xText + '</p>' +
-      '<a class="ag-xd" href="/navidad/">' + t.xDay + ' →</a>' +
-      (prices ? '<div class="ag-prices">' + prices + '</div>' : '') +
-      '<form class="ag-form" onsubmit="return false">' +
-      '<label>' + t.fDate + '<input type="date" name="d" min="' + new Date().toISOString().slice(0, 10) + '"></label>' +
-      '<label>' + t.fPax + '<input type="number" name="p" min="2" max="80" inputmode="numeric" placeholder="12"></label>' +
-      '<label>' + t.fMenu + '<select name="m">' + opts + '</select></label>' +
-      '</form>' +
-      '<div class="ag-btns">' +
-      '<a class="ag-b" href="#" data-ag="xask">' + t.xAsk + '</a>' +
-      '<a class="ag-b o" href="' + MENUS_URL + '" data-ag="xsee">' + t.xSee + '</a>' +
-      '</div>' +
-      '<p class="ag-sm">' + t.xNote + ' ' + t.call + ' <a href="tel:' + TEL + '">' + TEL_TXT + '</a>.</p>' +
-      '</div>';
+    return '<div class="ag-x" style="text-align:center"><span class="ag-k">✦ ' + t.xLabel + ' ✦</span>' +
+      '<h3>' + t.xTitle + '</h3>' + nyBody(t, 'ag-btns') + '</div>';
   }
 
   function xmasCTA(t) {
@@ -361,11 +347,7 @@
     var x = data.navidad, showX = xmasActive() && today() <= parse(x.aviso_hasta || x.mostrar_hasta);
     var list = upcoming().slice(0, 3);
     var left = showX ?
-      '<div class="px"><span class="k">' + t.xLabel + '</span><h3>' + t.xTitle + '</h3>' +
-      '<p>' + t.xText + '</p>' +
-      '<div class="pr">' + (x.precios || []).map(function (p) { return '<div><b>' + esc(p) + '€</b><small>' + t.pp + '</small></div>'; }).join('') + '</div>' +
-      '<div style="text-align:center;margin:.1rem 0 1.1rem;font-family:\'Bebas Neue\',sans-serif;letter-spacing:.24em;font-size:16px;color:var(--gold,#B49356)">✦ ' + t.minG + ' ✦</div>' +
-      '<div class="bt"><a class="b" href="' + mailto(t.xMailSubj, t.xMailBody) + '">' + t.xAsk + '</a><a class="b o" href="' + MENUS_URL + '" data-ag="xsee">' + t.xSee + '</a></div></div>' : '';
+      '<div class="px" style="text-align:center"><span class="k">✦ ' + t.xLabel + ' ✦</span><h3>' + t.xTitle + '</h3>' + nyBody(t, 'bt') + '</div>' : '';
     var items = list.map(function (e, i) {
       var d = parse(e.fecha);
       var sub = [(e.hora || '19:00') + ' h', e.precio ? e.precio + ' €' : '', e.completo ? t.jFull : ''].filter(Boolean).join(' · ');
@@ -379,7 +361,7 @@
     if (!list.length) {
       right = '<div class="pj"><span class="k">' + t.gLabel + '</span><h3>' + t.gTitle + '</h3>' +
         '<p>' + t.gText + '</p>' +
-        '<div class="bt"><a class="b" href="/tarjeta-regalo/" data-ag="gift">' + t.gBtn + '</a></div>' + (showX ? xmasCTA(t) : '') + '</div>';
+        '<div class="bt"><a class="b" href="/tarjeta-regalo/" data-ag="gift">' + t.gBtn + '</a></div>' + '</div>';
     }
     return '<div class="bg" data-ag="close"></div><div class="card">' +
       '<button class="x" type="button" data-ag="close" aria-label="' + t.close + '">×</button>' +

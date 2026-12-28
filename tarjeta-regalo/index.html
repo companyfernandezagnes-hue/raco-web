@@ -387,10 +387,10 @@ var PDFS={es:"/tarjeta-regalo/condiciones-tarjeta-regalo-es.pdf",ca:"/tarjeta-re
 var st={amount:100,custom:false,dz:ORDER[0],to:"recipient",lang:"es"};
 var GARLAND='<svg class="gar" viewBox="0 0 680 70" aria-hidden="true"><path d="M0 14Q85 62 170 22T340 22T510 22T680 14" fill="none" stroke="#B49356" stroke-width="1.2"/><circle cx="42" cy="37" r="7" fill="#B49356"/><circle cx="105" cy="45" r="7" fill="#C23B3B"/><circle cx="170" cy="22" r="7" fill="#FFFDF8"/><circle cx="235" cy="36" r="7" fill="#B49356"/><circle cx="300" cy="28" r="7" fill="#C23B3B"/><circle cx="365" cy="26" r="7" fill="#FFFDF8"/><circle cx="430" cy="38" r="7" fill="#B49356"/><circle cx="495" cy="30" r="7" fill="#C23B3B"/><circle cx="560" cy="32" r="7" fill="#FFFDF8"/><circle cx="625" cy="40" r="7" fill="#B49356"/></svg>';
 var PIL={es:"Elegancia · Buen producto · Buen vino",ca:"Elegància · Bon producte · Bon vi",en:"Elegance · Fine produce · Fine wine"};
-var XL={es:"Ver los menús de Navidad →",ca:"Veure els menús de Nadal →",en:"See the Christmas menus →"};
+var XL={es:"Ver la cena de Nochevieja →",ca:"Veure el sopar de Cap d'Any →",en:"See the New Year's Eve dinner →"};
 function PX(){var l=st.lang||"es",e=document.getElementById("pil"),x=document.getElementById("xl");if(e)e.textContent=PIL[l];if(x)x.textContent=XL[l];}
 (function(){var hr=document.querySelector(".hero");if(!hr)return;var pe=document.createElement("div");pe.id="pil";pe.className="pil";hr.appendChild(pe);
-if(XM){document.body.classList.add("xm");hr.insertAdjacentHTML("afterbegin",GARLAND);var xe=document.createElement("a");xe.id="xl";xe.className="xl";xe.href="/navidad/";hr.appendChild(xe);}
+if(XM){document.body.classList.add("xm");hr.insertAdjacentHTML("afterbegin",GARLAND);var xe=document.createElement("a");xe.id="xl";xe.className="xl";xe.href="/navidad/";if(new Date()<new Date(2027,0,1))hr.appendChild(xe);}
 PX();setTimeout(PX,300);var lg=document.getElementById("langs");if(lg)lg.addEventListener("click",function(){setTimeout(PX,0);});})();
 
 function fmtEur(n){return Number(n).toLocaleString("es-ES",{maximumFractionDigits:2})+" €";}
