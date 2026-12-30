@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tarjetas regalo · panel RACO</title>
+<style>
+:root{--paper:#FFFDF8;--ink:#161E14;--gold:#B49356;--gold-text:#8C6A2E;--gold-20:rgba(180,147,86,.3);--ink-70:rgba(22,30,20,.72);--ok:#2F6B3A;--bad:#9B2C2C;--warn:#8A5A12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);font-family:Helvetica,Arial,sans-serif;color:var(--ink);padding:24px 16px 60px;display:flex;flex-direction:column;align-items:center}
+img.logo{height:54px;margin:8px 0 6px}
+.kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text);margin-bottom:22px;text-align:center}
+main{width:100%;max-width:560px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:26px;text-align:center;margin-bottom:18px}
+input[type=password]{width:100%;font-size:22px;padding:14px;border:1px solid var(--gold-20);letter-spacing:.2em;text-align:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--gold-20);background:#fff;color:var(--ink);padding:12px 14px}
+#btnLogin{display:block;width:100%;margin-top:14px;background:var(--ink);color:var(--paper);letter-spacing:.14em;text-transform:uppercase}
+.msg{margin-top:12px;font-size:14px;color:var(--bad);text-align:center;min-height:18px}
+.big{background:var(--ink);color:var(--paper);text-align:center;padding:22px}
+.big b{display:block;font-family:Georgia,serif;font-weight:400;font-size:52px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.grid button{text-align:center;padding:14px 4px}
+.grid b{display:block;font-family:Georgia,serif;font-weight:400;font-size:32px}
+.grid span{font-size:13px;display:block}
+.grid small{font-size:12px;color:var(--ink-70)}
+.grid button[aria-pressed=true]{border:2px solid var(--ink)}
+.title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);margin:26px 0 10px}
+.c{border:1px solid var(--gold-20);border-left:8px solid var(--gold);background:#fff;padding:14px;margin-bottom:10px}
+.c.redeemed{border-left-color:var(--ok)}.c.expired{border-left-color:var(--warn)}.c.cancelled{border-left-color:var(--bad);opacity:.65}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.head b{font-family:Georgia,serif;font-weight:400;font-size:28px}
+.tag{font-size:13px;font-weight:bold}
+.c div.l{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.c div.s{font-size:13px;color:var(--ink-70);line-height:1.6;overflow-wrap:anywhere}
+.tools{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:22px;font-size:13px}
+a{color:var(--gold-text)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<img class="logo" src="/tarjeta-regalo/logo-raco.png" alt="RACO">
+<div class="kicker">Tarjetas regalo · panel</div>
+<main>
+  <section id="login">
+    <h1>Entrar</h1>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN del panel">
+    <button id="btnLogin">Entrar</button>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="big"><span>Dinero cobrado</span><b id="total"></b><span id="sold"></span></div>
+    <div class="grid" id="filters"></div>
+    <div class="title" id="listTitle"></div>
+    <div id="list"></div>
+    <div class="tools">
+      <label><input type="checkbox" id="inclTest"> Ver también las de prueba</label>
+      <span><button id="btnReload">Actualizar</button> <button id="btnOut">Salir</button></span>
+    </div>
+    <div class="tools"><a href="/canje/">Canjear una tarjeta</a><a href="/club/panel/">Panel del Club</a></div>
+    <div class="msg" id="appMsg"></div>
+  </section>
+</main>
+<script>
+const API = "https://torgtlggdnvvdarsogqu.supabase.co/functions/v1/gift-panel";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const eur = (c) => (c / 100).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " €";
+const fd = (iso) => iso ? new Date(iso).toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+const sum = (a) => a.reduce((t, c) => t + c.amount_cents, 0);
+const NAMES = { pending: "⏳ Sin canjear", redeemed: "✅ Canjeada", expired: "⚠️ Caducada", cancelled: "↩️ Devuelta" };
+let PIN = "", CARDS = [], FILTER = "all";
+try { PIN = sessionStorage.getItem("raco_panel") || ""; } catch (e) {}
+
+function draw() {
+  const sold = CARDS.filter((c) => c.state !== "cancelled");
+  const by = (s) => CARDS.filter((c) => c.state === s);
+  $("total").textContent = eur(sum(sold));
+  $("sold").textContent = sold.length + (sold.length === 1 ? " tarjeta vendida" : " tarjetas vendidas");
+  const tiles = [["all", "Todas", sold], ["pending", "Sin canjear", by("pending")], ["redeemed", "Canjeadas", by("redeemed")]];
+  $("filters").innerHTML = tiles.map(([k, n, a]) => `<button data-f="${k}" aria-pressed="${FILTER === k}"><b>${a.length}</b><span>${n}</span><small>${eur(sum(a))}</small></button>`).join("");
+  document.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { FILTER = b.dataset.f; draw(); });
+  const list = FILTER === "all" ? CARDS : by(FILTER);
+  $("listTitle").textContent = "Compras";
+  $("list").innerHTML = list.length ? list.map((c) => `<div class="c ${c.state}">
+    <div class="head"><b>${eur(c.amount_cents)}</b><span class="tag">${c.test ? "PRUEBA · " : ""}${NAMES[c.state]}</span></div>
+    <div class="l">Compró: ${esc(c.buyer_name)}<br>Para: ${esc(c.recipient_name)}</div>
+    <div class="s">Comprada el ${fd(c.paid_at)}${c.redeemed_at ? "<br>Canjeada el " + fd(c.redeemed_at) + (c.redeemed_by ? " por " + esc(c.redeemed_by) : "") : c.state === "cancelled" ? "" : "<br>Caduca el " + fd(c.expires_at)}<br>${esc(c.buyer_email)}<br>Pedido ${esc(c.order_ref)}${c.sent_at || c.state === "cancelled" ? "" : "<br>⚠️ No consta el envío del correo"}</div>
+  </div>`).join("") : '<div class="c">Aquí no hay ninguna todavía.</div>';
+}
+
+async function load() {
+  $("appMsg").textContent = "";
+  try {
+    const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin: PIN, include_test: $("inclTest").checked }) });
+    if (res.status !== 200) return res.status;
+    CARDS = (await res.json()).cards;
+  } catch (e) { return 0; }
+  $("login").hidden = true; $("app").hidden = false; draw();
+  return 200;
+}
+const errText = (s) => s === 401 ? "PIN incorrecto" : s === 429 ? "Demasiados intentos. Espera una hora." : "No se pudo conectar. Inténtalo de nuevo.";
+async function login() {
+  PIN = $("pin").value.trim(); $("loginMsg").textContent = "";
+  if (PIN.length < 4) { $("loginMsg").textContent = "PIN no válido"; return; }
+  $("btnLogin").disabled = true;
+  const s = await load();
+  $("btnLogin").disabled = false;
+  if (s === 200) { try { sessionStorage.setItem("raco_panel", PIN); } catch (e) {} } else $("loginMsg").textContent = errText(s);
+}
+const refresh = async () => { const s = await load(); if (s !== 200) $("appMsg").textContent = errText(s); };
+$("btnLogin").onclick = login;
+$("pin").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
+$("inclTest").onchange = refresh;
+$("btnReload").onclick = refresh;
+$("btnOut").onclick = () => { try { sessionStorage.removeItem("raco_panel"); } catch (e) {} location.reload(); };
+if (PIN) load().then((s) => { if (s !== 200) $("loginMsg").textContent = errText(s); });
+</script>
+</body>
+</html>
