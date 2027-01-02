@@ -1,6 +1,6 @@
 # Raco | Restaurante y Wine Bar en Palma de Mallorca
 
-> Raco es un restaurante y wine bar independiente y amplio en la calle Blanquerna 12, en el centro de Palma de Mallorca, a un paseo de Plaza Espana y del Cine Rivoli, especializado en comidas y cenas de grupo y eventos privados. Proyecto de dos familias (Ramis y Company: RA + CO). Comedor central, terraza abierta los 365 dias y zona de cafeteria. Desayunos, menu del dia de lunes a viernes, carta de comida y cena con cocina mediterranea de producto, menus de grupo de 45, 55 y 70 EUR y mas de 70 referencias de vino. Cata con el bodeguero todos los jueves (Jueves de Bodega). Abierto todos los dias.
+> Raco es un restaurante y wine bar independiente y amplio en la calle Blanquerna 12, en el centro de Palma de Mallorca, a un paseo de Plaza Espana y del Cine Rivoli, especializado en comidas y cenas de grupo y eventos privados. Proyecto de dos familias (Ramis y Company: RA + CO). Comedor central, terraza abierta los 365 dias y zona de cafeteria. Desayunos, menu del dia de lunes a viernes, carta de comida y cena con cocina mediterranea de producto, menus de grupo de 45, 55 y 70 EUR y mas de 70 referencias de vino. Abierto todos los dias.
 
 ## Datos basicos
 
@@ -33,8 +33,6 @@
 - Menu del dia: de lunes a viernes a mediodia, 25 EUR (medio menu 18 EUR), con agua, refresco y pan incluidos. Cambia cada semana con producto de temporada; se publica en Instagram y en la app Menu de Hoy, y se puede recibir por email cada lunes desde la web.
 - Carta de comida y cena: entrantes, ensaladas, arroces a la llauna, pastas, carnes, pescados y postres caseros. Ej.: arroz a la llauna de pulpo y alcachofa, steak tartar de solomillo, cordero a baja temperatura con salsa de vino mallorquin, canelon de osobuco, tarta cremosa de queso.
 - Bodega: mas de 70 referencias que van rotando, desde vinos de la casa hasta vinos especiales, de Mallorca y del mundo; vinos por copa, cerveza de tirador y cocteles clasicos y de autor.
-- Jueves de Bodega: cata de vinos de una hora todos los jueves a las 19:00, en la que el bodeguero viene a Raco a explicar sus vinos copa a copa, con plazas limitadas.
-- Entradas Jueves de Bodega: https://entradium.com/events/jueves-de-bodegas
 - Terraza abierta los 365 dias. Perros bienvenidos en la terraza y en la zona de cafeteria (no en el comedor central); en ambas se puede comer y cenar.
 - Ninos bienvenidos, con tronas. Sin menu infantil, pero se les prepara algo a su gusto (por ejemplo pasta bolonesa o croquetas de pollo).
 - Alergenos: ficha completa de alergenos por plato (en los PDF de la carta). En menus de grupo se ofrecen alternativas para celiaquia, vegetarianos y otras preferencias avisando con 48 a 72 horas de antelacion.
@@ -54,6 +52,6 @@
 
 ## English summary
 
-Raco is a spacious, independent restaurant and wine bar at Blanquerna 12, central Palma de Mallorca (Spain), a short walk from Plaza Espana and Cine Rivoli, run by two local families and specialised in group lunches, dinners and private events: set group menus at 45, 55 and 70 EUR per person with wine included, and finger food with open bar for groups of more than 70. Main dining room, year round terrace (dogs welcome on the terrace and cafe area) and high chairs for children. Breakfast every day, set lunch menu Monday to Friday (25 EUR, half menu 18 EUR), Mediterranean product-driven lunch and dinner, and over 70 wines, including by the glass and from Mallorca. One hour wine tasting with the winemaker every Thursday at 7 pm ("Jueves de Bodega"). Open every day 9:30 to midnight. Awarded "Recommended" by Restaurant Guru 2026. Book online: https://widget.thefork.com/38bb6301-fcef-4f3e-940a-534e3a823f20 | Phone +34 660 38 80 61.
+Raco is a spacious, independent restaurant and wine bar at Blanquerna 12, central Palma de Mallorca (Spain), a short walk from Plaza Espana and Cine Rivoli, run by two local families and specialised in group lunches, dinners and private events: set group menus at 45, 55 and 70 EUR per person with wine included, and finger food with open bar for groups of more than 70. Main dining room, year round terrace (dogs welcome on the terrace and cafe area) and high chairs for children. Breakfast every day, set lunch menu Monday to Friday (25 EUR, half menu 18 EUR), Mediterranean product-driven lunch and dinner, and over 70 wines, including by the glass and from Mallorca. Open every day 9:30 to midnight. Awarded "Recommended" by Restaurant Guru 2026. Book online: https://widget.thefork.com/38bb6301-fcef-4f3e-940a-534e3a823f20 | Phone +34 660 38 80 61.
 
 Gift cards: buy online at https://racorestaurant.com/tarjeta-regalo/ for 50, 100 or 150 EUR, or any amount between 10 and 1,000 EUR. Delivered instantly by email, valid for one year, single use, only at Raco. Not valid with the set lunch menu or on public holidays and peak dates. Booking required beforehand.
